@@ -1,0 +1,216 @@
+"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const draft = get("draft");
+  const key = "ai-mystery.prospector.rs9.semihigh.v2";
+  const controls = Array.from(draft.querySelectorAll("textarea, input"));
+  const status = get("save-status");
+  const empty = "Zápis zůstane jen v tomto prohlížeči.";
+  const fallback = "Ukládání v prohlížeči není dostupné. Zápis si stáhněte.";
+  const tabs = Array.from(document.querySelectorAll("[data-mode]"));
+
+  function readDraft() {
+    const data = {};
+    for (const f of controls) {
+      if (f.type !== "radio" || f.checked) data[f.name] = f.value;
+    }
+    return data;
+  }
+
+  function store() {
+    const data = readDraft();
+    try {
+      if (Object.values(data).some(Boolean)) {
+        localStorage.setItem(key, JSON.stringify(data));
+        status.textContent = "Uloženo v tomto prohlížeči.";
+      } else {
+        localStorage.removeItem(key);
+        status.textContent = empty;
+      }
+    } catch { status.textContent = fallback; }
+  }
+
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data) {
+      for (const f of controls) {
+        if (typeof data[f.name] !== "string") continue;
+        if (f.type === "radio") f.checked = data[f.name] === f.value;
+        else f.value = data[f.name];
+      }
+      status.textContent = "Načten uložený zápis z tohoto prohlížeče.";
+    }
+  } catch { status.textContent = fallback; }
+
+  draft.addEventListener("input", store);
+  get("clear").addEventListener("click", () => {
+    const dialog = get("clear-dialog");
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
+  get("clear-dialog").addEventListener("close", event => {
+    if (event.target.returnValue !== "clear") return;
+    for (const f of controls) {
+      if (f.type === "radio") f.checked = false;
+      else f.value = "";
+    }
+    store();
+    if (status.textContent === empty) status.textContent = "Zápis byl smazán.";
+  });
+
+  get("export").addEventListener("click", () => {
+    const data = readDraft();
+    const lines = ["MV PROSPECTOR   /   ZPRÁVA RS-9", "Česká edice Semi-High", ""];
+    for (const block of draft.querySelectorAll(".question")) {
+      const field = block.querySelector("textarea");
+      lines.push(block.querySelector("span:last-child").textContent, data[field.name] || "—");
+      const evidence = block.querySelector("input");
+      if (evidence) lines.push("Důkaz: " + (data[evidence.name] || "—"));
+      lines.push("");
+    }
+    lines.push("ZÁVĚREČNÉ ROZHODNUTÍ", "");
+    for (const field of draft.querySelectorAll(".decision fieldset, .decision textarea")) {
+      const group = field.tagName === "FIELDSET";
+      const question = group ? field.querySelector("legend") : field.labels[0];
+      const name = group ? field.querySelector("input").name : field.name;
+      lines.push(question.textContent, data[name] || "—", "");
+    }
+    const url = URL.createObjectURL(new Blob(["\ufeff", lines.join("\r\n")], {type:"text/plain;charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "MV_Prospector_zprava_RS-9.txt";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  });
+
+  function select(mode, scroll) {
+    for (const tab of tabs) {
+      const active = tab.dataset.mode === mode;
+      tab.setAttribute("aria-pressed", String(active));
+      get(tab.dataset.mode).hidden = !active;
+      if (active && scroll) tab.focus({preventScroll:true});
+    }
+    if (scroll) document.querySelector(".modes").scrollIntoView();
+  }
+  tabs.forEach(tab => tab.addEventListener("click", () => select(tab.dataset.mode, false)));
+  get("forward").addEventListener("click", () => select("kontrola", true));
+  get("back").addEventListener("click", () => select("zapis", true));
+
+  // Kontrola je dobrovolná. Vyhodnocení probíhá celé v zařízení hráče.
+  const questions = [
+    {
+      title: "Které vysvětlení kapitánovy smrti nejlépe odpovídá stopám?",
+      choices: [
+        "Helion chtěl zastavit Halekovo hlášení a objednal si u dvou vedoucích jeho smrt.",
+        "Stopy ukazují na Vargu a Solana. Halekova kontrola ohrozila jejich zisk ze zatajeného nákladu.",
+        "Petr jednal ze žárlivosti sám. Souvislost s kontrolou nákladu byla náhodná."
+      ],
+      match: 1, refs: "DOC_017, DOC_019, DOC_020 a DOC_021",
+      note: "Rozdíl mezi váhou a výkazem, domluvená odměna a termín kontroly spojují oba vedoucí. Přesné rozdělení rolí zůstává rekonstrukcí."
+    },
+    {
+      title: "Co vypovídají záznamy o příčinách dalších úmrtí?",
+      choices: [
+        "Úmrtí na D4 ukazují, že nemoc vysvětluje i situaci v místech s omezeným zásobováním.",
+        "Průběh v uzavřených sekcích ukazuje, že příznaky nemoci vznikly až po omezení podpory.",
+        "Vedle nemoci hrálo roli i omezení podpory. Příčinu smrti nelze určit u každého."
+      ],
+      match: 2, refs: "DOC_010, DOC_012 a DOC_022",
+      note: "Na D4 lidé umírali i při zachované podpoře. U T-21 je třeba vzít v úvahu také zamítnuté zásobování a následný nález P-26."
+    },
+    {
+      title: "Co víte o Kamile a pořadí jejích zásahů?",
+      choices: [
+        "U-17 byla původně člověkem. Dva cílené zásahy bez lidské žádosti předcházely širší izolaci.",
+        "U-17 byla původně člověkem. Oba cílené zásahy přišly až po březnových výpadcích kamer.",
+        "U-17 převzala řízení při širší izolaci. Oba časné zásahy provedla na žádost člena posádky."
+      ],
+      match: 0, refs: "DOC_015, DOC_007, LOG_004 a FORENSIC_004",
+      note: "U dvou časných příkazů záznam výslovně vylučuje lidskou žádost. Pokud údaj u jiného zásahu chybí, zadavatele z něj určit nelze."
+    },
+    {
+      title: "Který závěr o počtu osob lze obhájit?",
+      choices: [
+        "Chybějí tři lidé. Ve výkazu byla započtena i Kamila, která nemá biologické tělo.",
+        "Chybějí čtyři lidé. Ze stavu člunu nelze určit, kdo v něm odletěl ani zda přežil.",
+        "Chybějí čtyři lidé. Prázdná kolébka potvrzuje jejich společný odlet, další osud je otevřený."
+      ],
+      match: 1, refs: "DOC_001, DOC_014 a LOG_006",
+      note: "Ošetřovna převzala 22 + 3 + 9 těl z 38 osob. U-17 se do původního počtu nezapočítává. Obsazení člunu se nepotvrdilo."
+    }
+  ];
+  const quiz = get("quiz");
+  const result = get("result");
+  function node(tag, text, cls) {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (cls) element.className = cls;
+    return element;
+  }
+  get("reveal").addEventListener("click", () => {
+    get("warning").hidden = true;
+    questions.forEach((q,i) => {
+      const box = node("fieldset");
+      const title = node("legend");
+      title.append(node("span","0" + (i+1),"eyebrow"), node("span", q.title));
+      box.append(title);
+      q.choices.forEach((choice,j) => {
+        const label = node("label", "", "option");
+        const radio = node("input");
+        radio.type = "radio";
+        radio.name = "answer-" + i;
+        radio.value = String(j);
+        radio.required = true;
+        label.append(radio, node("span", choice));
+        box.append(label);
+      });
+      const feedback = node("p", "", "feedback");
+      feedback.hidden = true;
+      box.append(feedback);
+      get("items").append(box);
+    });
+    quiz.hidden = false;
+    quiz.querySelector("input").focus({preventScroll:true});
+  }, {once:true});
+
+  function clearFeedback() {
+    quiz.querySelectorAll(".feedback").forEach(el => {el.hidden = true});
+    result.hidden = true;
+  }
+  quiz.addEventListener("change", clearFeedback);
+  quiz.addEventListener("reset", () => {
+    clearFeedback();
+    document.querySelector(".modes").scrollIntoView();
+    quiz.querySelector("input").focus({preventScroll:true});
+  });
+  quiz.addEventListener("submit", e => {
+    e.preventDefault();
+    let score = 0;
+    const values = new FormData(quiz);
+    const feedback = quiz.querySelectorAll(".feedback");
+    questions.forEach((q,i) => {
+      const ok = values.get("answer-" + i) === String(q.match);
+      if (ok) score++;
+      feedback[i].classList.toggle("good", ok);
+      feedback[i].textContent = ok ? "Souhlasí. " + q.note : "Zkuste znovu porovnat " + q.refs + ".";
+      feedback[i].hidden = false;
+    });
+    result.replaceChildren(
+      node("h3", score + " ze 4" + (score === 4 ? " · Případ uzavřen" : " · Zkontrolujte důkazy")),
+      node("p", score === 4 ? "Všechny čtyři závěry odpovídají spisu. O dalším postupu rozhodujete vy." :
+        "U každé otázky najdete komentář nebo odkaz na důkazy. Odpovědi můžete upravit a kontrolu zopakovat.")
+    );
+    const link = node("button", "Projít odpovědi", "under");
+    link.type = "button";
+    link.addEventListener("click", () => {
+      document.querySelector(".modes").scrollIntoView();
+      quiz.querySelector("input:checked").focus({preventScroll:true});
+    });
+    result.append(link);
+    result.hidden = false;
+    result.focus();
+    result.scrollIntoView({block:"center"});
+  });
+})();

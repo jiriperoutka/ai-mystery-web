@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detektivní hry na doma · AI Mystery Studio</title>
+<meta name="description" content="Pusťte se sami nebo ve dvou do české detektivní hry. Stáhněte si spis, porovnejte důkazy a ověřte své závěry.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e0e">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+
+</head>
+<body class="home">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header><div class="wrap bar">
+ <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
+<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
+<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
+<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
+<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+ <nav id="menu" aria-label="Hlavní navigace">
+  <a href="#pripady">Případy</a><a href="#jak">Jak se hraje</a><a href="#studio">O studiu</a>
+ </nav>
+ <a class="btn outline top-action" href="overeni.html"><svg class="icon i-pen" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 3 3M5 16l-1 4 4-1L21 6l-3-3L5 16ZM13 20h8"/></svg>Zadat odpověď</a>
+ <button class="toggle" aria-expanded="false" aria-label="Nabídka" aria-controls="menu"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+</div></header>
+<main id="obsah">
+<section class="hero" aria-labelledby="titulek">
+ <video id="forest" muted playsinline loop preload="none" poster="hero_house.jpg" aria-hidden="true"><source src="hero_house.mp4" type="video/mp4"></video>
+ <div class="wrap opening">
+  <div class="eyebrow rule">Detektivní hry na doma</div>
+  <h1 id="titulek">Složka je na stole.<br><em>Zbytek je na vás.</em></h1>
+  <p>Projděte výpovědi, prozkoumejte fotografie a&nbsp;spojte stopy. České detektivky na jeden večer, sólo i&nbsp;ve dvou.</p>
+  <a class="btn primary" href="#pripady"><svg class="icon i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M2 11h20"/></svg>Vybrat případ</a>
+ </div>
+ <div class="atmos wrap" hidden>
+  <audio id="fog" src="fog_bed.mp3" preload="none" loop></audio>
+  <button data-audio="fog" aria-pressed="false" aria-label="Zvuk prostředí" title="Zapnout zvuk prostředí"><svg class="icon i-silent" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></svg><svg class="icon i-volume" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>Zvuk prostředí</button>
+  <button id="motion" aria-label="Přehrát video" title="Přehrát video"><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+ </div>
+</section>
+<div class="wrap">
+<section id="pripady" class="catalog">
+ <div class="heading"><h2>Případy</h2><span></span></div>
+ <article class="case">
+ <div class="still"><img src="hero_ship.jpg" width="1168" height="784" alt=""></div>
+ <div class="case-info">
+ <div class="eyebrow">Případ 01 <span>/</span> Sci-fi detektivka</div>
+ <h3>MV Prospector</h3>
+ <ul class="facts">
+ <li><svg class="icon i-people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>1–2 hráči</li><li><svg class="icon i-time" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90–120 min</li><li><svg class="icon i-level" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4h2v4zm7 0V10h2v10zm7 0V4h2v16Z"/></svg>Středně těžká</li><li>15+</li>
+</ul>
+ <p>Na těžební lodi bylo 38 lidí. Teď z ní přichází jen útržek tísňového volání. Kdo zůstal na palubě a proč se loď odmlčela?</p>
+ <a class="btn outline" href="prospector.html" aria-label="Otevřít případ MV Prospector"><svg class="icon i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M2 11h20"/></svg>Otevřít případ</a>
+ </div></article>
+</section>
+<section id="jak" class="block">
+ <div class="heading"><h2>Jak se hraje</h2><span></span></div>
+ <ol class="steps">
+  <li><b>01</b><h3>Otevřete spis</h3><p>Stáhněte a rozbalte balíček. Hrajte na počítači, nebo si vytiskněte dokumenty a rozložte je na stole.</p></li>
+  <li><b>02</b><h3>Porovnejte stopy</h3><p>Ve dvou si rozdělte složky a přineste na poradu každý dvě stopy. Hrajete sami? Projděte složky postupně.</p></li>
+  <li><b>03</b><h3>Obhajte svůj závěr</h3><p>Řekněte, co se stalo a o co svůj závěr opíráte. Po dohrání si na stránce případu můžete ověřit své závěry.</p></li>
+ </ol>
+</section>
+<section id="studio" class="block split">
+ <h2>O studiu</h2>
+ <div><p class="lead">V AI Mystery Studio tvoříme české detektivní hry pro chvíle, kdy chcete nad jedním případem strávit celý večer.</p>
+ <p>Každý spis vypráví příběh očima různých lidí. Ve výpovědích hledejte rozpory, na fotografiích přehlédnuté detaily. Někdy je nejlepší odpovědí přiznat, co se z důkazů zjistit nedá.</p>
+ <details id="soukromi"><summary>Jak web zachází s vašimi odpověďmi?</summary>
+ <p>Rozepsaná zpráva a záložky archivu se ukládají jen v tomto prohlížeči, pokud to jeho nastavení dovolí. Zprávu lze stáhnout nebo smazat. Odpovědi ani výsledek kontroly se studiu neposílají.</p>
+ <p>Web nepoužívá analytiku ani reklamní cookies. Při návštěvě online zpracovává poskytovatel hostingu běžné požadavky na načtení stránek a souborů.</p></details>
+ </div>
+</section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
+<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
+<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
+<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
+<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+<div><a href="#pripady">Případy</a><a href="#jak">Jak se hraje</a><a href="#studio">O studiu</a><a href="#soukromi">Soukromí</a></div>
+<small>© 2026 AI Mystery Studio</small></div></footer>
+</body></html>

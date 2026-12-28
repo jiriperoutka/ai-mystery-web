@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Prospector · AI Mystery Studio</title>
+<meta name="description" content="Česká sci-fi detektivka pro jednoho nebo dva hráče. Získejte spis výsadku RS-9, přehrajte si ukázku a ověřte závěry.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e0e">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+
+</head>
+<body class="detail">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header><div class="wrap bar">
+ <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
+<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
+<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
+<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
+<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+ <nav id="menu" aria-label="Hlavní navigace">
+  <a href="index.html#pripady">Případy</a><a href="#zacatek">Jak začít</a><a href="archiv.html">Palubní archiv</a>
+ </nav>
+ <a class="btn outline top-action" href="overeni.html"><svg class="icon i-pen" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 3 3M5 16l-1 4 4-1L21 6l-3-3L5 16ZM13 20h8"/></svg>Zadat odpověď</a>
+ <button class="toggle" aria-expanded="false" aria-label="Nabídka" aria-controls="menu"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+</div></header>
+<main id="obsah">
+<section class="space">
+ <div class="wrap briefing">
+  <img class="vessel" src="hero_ship.jpg" width="1168" height="784" alt="Těžební loď MV Prospector v hlubokém vesmíru">
+  <div class="mission">
+   <div class="eyebrow rule">Případ 01 <span>/</span> Sci-fi detektivka</div>
+   <h1>MV <em>Prospector</em></h1>
+   <ul class="facts">
+ <li><svg class="icon i-people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>1–2 hráči</li><li><svg class="icon i-time" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90–120 min</li><li><svg class="icon i-level" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4h2v4zm7 0V10h2v10zm7 0V4h2v16Z"/></svg>Středně těžká</li><li>15+</li>
+</ul>
+   <p class="lead">Z tísňového volání zbylo 47 sekund. Na palubě vás vítá jediný hlas. Patří Kamile, lodní inteligenci.</p>
+   <p>Velíte výsadku RS-9. Zjistěte, co se stalo s&nbsp;38 členy posádky, a rozhodněte o dalším osudu Kamily.</p>
+   <div class="actions"><a class="btn primary" href="MV_Prospector_CS.zip" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Stáhnout hru</a>
+   <a class="under" href="#zacatek">Jak začít</a></div>
+   <div class="spec">ZIP · 7,3 MB · česky · edice Semi-High</div>
+  </div>
+  <div class="sample">
+   <audio id="clip" src="majak.mp3" preload="none"></audio>
+   <button data-audio="clip" aria-pressed="false" aria-label="Přehrát ukázku tísňového volání">
+    <span class="listen"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></span>
+    <span class="clip-name">Tísňové volání · ukázka</span>
+    <span class="wave" aria-hidden="true"></span><span class="duration">0:12</span>
+   </button>
+   <details><summary>Přepis dramatizace</summary>
+    <p>„Mayday! Mayday! Tady Prospector, voláme o pomoc. [Výpadek] Ta izolace… Tohle je proti předpisům! Na třetí palubě už nemají vodu! [Šum] Slyší nás někdo?“</p>
+    <p>Pro vyšetřování použijte původní přepis AUDIO_003 ve spisu.</p>
+    <p class="credit">Syntetický hlas Kasandra · Ondřej Šimek · <a href="hlas.txt">Zdroj a úpravy</a></p>
+   </details>
+  </div>
+ </div>
+</section>
+<div class="wrap">
+<section id="zacatek" class="block split">
+ <div><h2>Jak začít</h2><p class="note">Doporučeno od 15 let. Obsahuje úmrtí, nemoc, izolaci, stopy násilí a fotografii místa nálezu těla.</p></div>
+ <div>
+  <p class="lead">Rozbalte celý ZIP do jedné složky. Pak můžete hrát i bez připojení k internetu.</p>
+  <details open><summary>Hra na počítači</summary>
+   <p>Otevřete <strong>START.html</strong> v prohlížeči s povoleným JavaScriptem. Oba můžete mít vlastní kopii. Začněte spolu, rozdělte si složky A a B a po poradě společně dočtěte závěr.</p>
+   <p>Hlavní spis má 26 položek. Asi po 75 minutách zkuste odpovědět na otázky. Vraťte se jen ke stopám, které ještě potřebujete.</p>
+  </details>
+  <details><summary>Hra na papíře</summary>
+   <p>Vytiskněte <strong>Prospector_SemiHigh_CS.pdf</strong> jednostranně na A4 s automatickou orientací. Strany 1–5 čtěte spolu. Rozdělte si strany 6–13 a 14–21. Strany 22–27 dočtěte společně. Na straně 28 najdete příručku.</p>
+   <p>Pracovní list <strong>Zprava_RS-9.pdf</strong> je volitelný. Na otevření soukromého oddílu potřebujete počítač nebo jiné zařízení.</p>
+  </details>
+  <details><summary>Jak otevřít soukromý oddíl K.STORE?</summary>
+   <p>Otázku hledejte v ENCRYPTED_001. Odpověď zadejte v souboru <strong>START.html</strong> nebo při otevírání <strong>Soukromy_oddil.pdf</strong>. Použijte křestní jméno v prvním pádě. V PDF začněte velkým písmenem.</p>
+  </details>
+ </div>
+</section>
+<section class="block after">
+ <div class="heading"><h2>Po dohrání</h2><span></span></div>
+ <div class="extras">
+  <div><div class="eyebrow"><svg class="icon i-pen" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 3 3M5 16l-1 4 4-1L21 6l-3-3L5 16ZM13 20h8"/></svg>Zpráva RS-9</div><h3>Vaše rekonstrukce</h3>
+   <p>Zapište, co jste odhalili. Pokud už jste případ probrali ústně, můžete rovnou přejít ke kontrole závěrů.</p>
+   <a class="btn primary" href="overeni.html">Zadat odpověď</a></div>
+  <div><div class="eyebrow"><svg class="icon i-archive" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v12h16V8M2 4h20v4H2zm8 8h4"/></svg>23 položek navíc</div><h3>Palubní archiv</h3>
+   <p>Prohlédněte si další snímky, dokumenty a přepisy z lodi. Najdete je i v balíčku. K vyřešení případu je nepotřebujete.</p>
+   <a class="btn outline" href="archiv.html">Otevřít archiv</a></div>
+ </div>
+</section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
+<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
+<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
+<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
+<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+<div><a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a><a href="index.html#soukromi">Soukromí</a></div>
+<small>© 2026 AI Mystery Studio</small></div></footer>
+</body></html>

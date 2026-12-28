@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Volitelné snímky, dokumenty a přepisy z paluby MV Prospector pro vyšetřovací tým RS-9. Česká edice Semi-High.">
+<meta name="theme-color" content="#101316">
+<meta name="robots" content="noindex,nofollow">
+<title>Palubní archiv · MV Prospector</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="design.css">
+<script src="data.js" defer></script>
+<script src="archive.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#katalog">Přejít na materiály</a>
+<header class="mast">
+ <div class="wrap bar">
+  <a class="brand" href="#archiv" aria-label="MV Prospector, celý archiv"><img src="mark.svg" alt="" width="34" height="32">MV PROSPECTOR</a>
+  <nav aria-label="Hlavní navigace">
+   <a href="#archiv" id="all" aria-current="page"><i data-icon="folder"></i>Archiv</a>
+   <a href="#ulozene" id="saved"><i data-icon="star"></i>Uložené<span id="saved-count">0</span></a>
+   <a href="#MAP_001" id="plan"><i data-icon="map"></i>Plán lodi</a>
+  </nav>
+  <button type="button" class="about" id="about" aria-label="O archivu"><i data-icon="help"></i><span>O archivu</span></button>
+ </div>
+</header>
+<main>
+ <section class="banner" aria-labelledby="heading">
+  <div class="film"><img src="PHOTO_004.webp" alt="" fetchpriority="high"></div>
+  <div class="wrap intro">
+   <div class="lead">
+    <div class="eyebrow"><span></span> Výsadek RS-9 <b>/</b> <a href="prospector.html" style="color:inherit;text-decoration:underline;text-underline-offset:4px">Zpět k případu</a></div>
+    <h1 id="heading">Palubní archiv</h1>
+    <p id="subtitle">Doplňkové materiály k případu MV Prospector. K uzavření případu vám stačí hlavní spis.</p>
+   </div>
+   <a href="#PHOTO_004" class="feed" aria-label="Otevřít snímek z paluby 8"><i data-icon="focus"></i> DRON R2 <b>/</b> PALUBA 8</a>
+  </div>
+ </section>
+ <div class="wrap" id="katalog">
+  <div class="tools">
+   <div class="filters" role="group" id="filters" aria-label="Druh materiálu"></div>
+   <div class="controls">
+    <form class="search" role="search" id="searchbar">
+     <i data-icon="search"></i><input id="query" type="search" aria-label="Hledat název nebo kód" placeholder="Hledat název nebo kód" autocomplete="off" spellcheck="false">
+     <button id="clear" type="button" aria-label="Vymazat hledání" hidden><i data-icon="x"></i></button>
+    </form>
+    <div class="modes" role="group" aria-label="Zobrazení">
+      <button id="grid" type="button" aria-label="Mřížka" title="Mřížka" aria-pressed="true"><i data-icon="grid"></i></button>
+      <button id="list" type="button" aria-label="Seznam" title="Seznam" aria-pressed="false"><i data-icon="list"></i></button>
+    </div>
+   </div>
+  </div>
+  <p class="sr" id="count" role="status"></p>
+  <section id="items" aria-label="Záznamy palubního archivu"></section>
+  <section id="empty" hidden><i data-icon="search"></i><h2></h2><p></p><button class="action"></button></section>
+  <noscript>Pro otevření záznamů zapněte v prohlížeči JavaScript.</noscript>
+ </div>
+</main>
+<footer class="wrap"><a href="prospector.html" style="color:inherit">MV Prospector · Zpět k případu</a><button type="button" id="top">Zpět nahoru</button></footer>
+<dialog id="info" aria-labelledby="info-heading">
+ <div class="head"><div class="eyebrow">RS-9 &nbsp;/&nbsp; Semi-High</div><button data-close aria-label="Zavřít informace"><i data-icon="x"></i></button></div>
+ <div class="info-body">
+  <h2 id="info-heading">O archivu</h2>
+  <p>Těchto 23 materiálů doplňuje český spis MV Prospector. Pokud chcete dohrát za jeden večer, projděte nejprve složky A a B. Sem se vraťte, až budete chtít prověřit konkrétní stopu.</p>
+  <h3>Jak pracovat se záznamy</h3>
+  <p>Hledejte podle názvu, místa nebo kódu. Stačí napsat třeba <strong>BH307</strong>. U komunikace najdete textové přepisy. Snímky a plán můžete zvětšit.</p>
+  <p>Otevřete materiál, zvolte <strong>Porovnat</strong> a vyberte druhý. Na telefonu mezi nimi můžete přepínat. Záložka uloží položku do výběru v tomto prohlížeči.</p>
+  <p class="minor">Doporučeno od 15 let. Spis pojednává o úmrtích, nemoci a izolaci.</p>
+ </div>
+</dialog>
+<dialog id="reader" aria-label="Detail záznamu">
+  <div class="head">
+    <div class="identity"><img src="mark.svg" width="23" height="22" alt=""> <span id="reader-name"></span></div>
+    <div class="actions">
+     <button id="compare" aria-expanded="false" aria-controls="chooser" aria-label="Porovnat" title="Porovnat"><i data-icon="compare"></i><span>Porovnat</span></button>
+     <button id="print" aria-label="Vytisknout" title="Vytisknout"><i data-icon="print"></i></button>
+     <button data-close aria-label="Zavřít záznam" title="Zavřít"><i data-icon="x"></i></button>
+    </div>
+  </div>
+  <div id="chooser" hidden><label for="other">Porovnat s dalším záznamem</label><select id="other"></select></div>
+  <div id="tabs" role="group" aria-label="Zobrazený materiál" hidden></div>
+  <div id="sides"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
