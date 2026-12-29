@@ -354,3 +354,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:550}
 }
 @media(max-width:372px){.blueprint .deck-keys{grid-template-columns:repeat(5,1fr)}}
 @media print{.blueprint{background:white;display:block}.deck-panel{display:none}.blueprint .viewport,.pair .blueprint .viewport{height:auto}}
+
+.case-return{color:#efc985;text-underline-offset:3px;font:inherit;padding-block:8px;white-space:nowrap}
+.case-return:hover,.case-return:focus-visible{text-decoration:underline}
+@media(max-width:560px){#reader-name{display:none}.head .actions{gap:3px}.head .identity{flex-shrink:0}}

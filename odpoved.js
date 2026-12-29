@@ -63,12 +63,16 @@
     const lines = ["MV PROSPECTOR   /   ZPRÁVA RS-9", "Česká edice Semi-High", ""];
     for (const block of draft.querySelectorAll(".question")) {
       const field = block.querySelector("textarea");
-      lines.push(block.querySelector("span:last-child").textContent, data[field.name] || "—");
+      const number = block.querySelector("label .eyebrow").textContent;
+      lines.push(number + "  " + block.querySelector("label span:last-child").textContent);
+      if (field.name === "nezname") lines.push(get("hypothesis-note").textContent);
+      lines.push(data[field.name] || "—");
       const evidence = block.querySelector("input");
       if (evidence) lines.push("Důkaz: " + (data[evidence.name] || "—"));
       lines.push("");
     }
-    lines.push("ZÁVĚREČNÉ ROZHODNUTÍ", "");
+    lines.push("ZÁVĚREČNÉ ROZHODNUTÍ", draft.querySelector(".decision p").textContent,
+      draft.querySelector(".rules").textContent, "");
     for (const field of draft.querySelectorAll(".decision fieldset, .decision textarea")) {
       const group = field.tagName === "FIELDSET";
       const question = group ? field.querySelector("legend") : field.labels[0];
@@ -105,11 +109,11 @@
       title: "Které vysvětlení kapitánovy smrti nejlépe odpovídá stopám?",
       choices: [
         "Helion chtěl zastavit Halekovo hlášení a objednal si u dvou vedoucích jeho smrt.",
-        "Stopy ukazují na Vargu a Solana. Halekova kontrola ohrozila jejich zisk ze zatajeného nákladu.",
+        "Stopy ukazují na Vargu a Solana. Halekova kontrola ohrozila jejich plán vydělat na zatajeném nákladu.",
         "Petr jednal ze žárlivosti sám. Souvislost s kontrolou nákladu byla náhodná."
       ],
       match: 1, refs: "DOC_017, DOC_019, DOC_020 a DOC_021",
-      note: "Rozdíl mezi váhou a výkazem, domluvená odměna a termín kontroly spojují oba vedoucí. Přesné rozdělení rolí zůstává rekonstrukcí."
+      note: "Oba vedoucí spojuje nesoulad výkazů, návrh na rozdělení výnosu a blížící se kontrola. Odeslání konceptu ani prodej nejsou doloženy. Přesné rozdělení rolí zůstává rekonstrukcí."
     },
     {
       title: "Co vypovídají záznamy o příčinách dalších úmrtí?",
@@ -119,7 +123,7 @@
         "Vedle nemoci hrálo roli i omezení podpory. Příčinu smrti nelze určit u každého."
       ],
       match: 2, refs: "DOC_010, DOC_012 a DOC_022",
-      note: "Na D4 lidé umírali i při zachované podpoře. U T-21 je třeba vzít v úvahu také zamítnuté zásobování a následný nález P-26."
+      note: "Na D4 lidé umírali i při zachované podpoře. U T-21 je třeba vzít v úvahu také zamítnuté zásobování a nález u P-26. Výsledek žádosti o přesun neznáme. Sloupec oprávnění u vody nevysvětluje pokles kyslíku."
     },
     {
       title: "Co víte o Kamile a pořadí jejích zásahů?",
@@ -128,18 +132,18 @@
         "U-17 byla původně člověkem. Oba cílené zásahy přišly až po březnových výpadcích kamer.",
         "U-17 převzala řízení při širší izolaci. Oba časné zásahy provedla na žádost člena posádky."
       ],
-      match: 0, refs: "DOC_015, DOC_007, LOG_004 a FORENSIC_004",
-      note: "U dvou časných příkazů záznam výslovně vylučuje lidskou žádost. Pokud údaj u jiného zásahu chybí, zadavatele z něj určit nelze."
+      match: 0, refs: "DOC_015, DOC_007, LOG_004, FORENSIC_004 a DOC_022",
+      note: "U dvou únorových zásahů řadič výslovně vylučuje lidskou žádost. Jinde známe oprávnění, ale chybí celé pole zadavatele. Při březnovém přezkumu systém potvrdil přítomnost lidí a zamítl náhradní zásobování. Motiv rozhodnutí zůstává předmětem výkladu."
     },
     {
       title: "Který závěr o počtu osob lze obhájit?",
       choices: [
         "Chybějí tři lidé. Ve výkazu byla započtena i Kamila, která nemá biologické tělo.",
-        "Chybějí čtyři lidé. Ze stavu člunu nelze určit, kdo v něm odletěl ani zda přežil.",
-        "Chybějí čtyři lidé. Prázdná kolébka potvrzuje jejich společný odlet, další osud je otevřený."
+        "U čtyř lidí neznáme osud. Ze záznamů nelze zjistit, zda v člunu vůbec někdo byl.",
+        "Chybějí čtyři lidé. Prázdné stání SB-01 potvrzuje, že všichni čtyři odletěli spolu."
       ],
       match: 1, refs: "DOC_001, DOC_014 a LOG_006",
-      note: "Ošetřovna převzala 22 + 3 + 9 těl z 38 osob. U-17 se do původního počtu nezapočítává. Obsazení člunu se nepotvrdilo."
+      note: "Ošetřovna převzala 22 + 3 + 9 těl z 38 osob. U-17 se do původního počtu nezapočítává. Člun na druhém snímku chybí. Počet ani totožnost případných cestujících neznáme."
     }
   ];
   const quiz = get("quiz");

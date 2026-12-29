@@ -76,7 +76,12 @@ const ARCHIVE = [
     "title": "Dispoziční schéma SCH-3.1",
     "type": "map",
     "text": "",
-    "image": "MAP_001.svg?v=c00080c774",
+    "image": "MAP_001.svg?v=e0e5171eca",
+    "alt": "Schéma devíti palub a průchodů. Popis obou větví najdete v textovém přehledu pod plánem.",
+    "cat": "doc",
+    "label": "Plán lodi",
+    "origin": "SCH-3.1",
+    "date": "9 palub",
     "map": {
       "rows": [
         [
@@ -117,7 +122,7 @@ const ARCHIVE = [
         [
           "7",
           "C-17 / Náklad",
-          "SB-01 / Kolébka v hangáru / AL-PRI"
+          "Hangár · SB-01 / stání pro člun · AL-PRI / přechodová komora"
         ],
         [
           "8",
@@ -130,12 +135,8 @@ const ARCHIVE = [
           "BH-9-01 / Komora jádra"
         ]
       ],
-      "note": "Výtah spojuje všechny paluby. Do komory BH-9-01 vede cesta pouze přes BH-8-09. Vnější průchody vedou přes AL-SEC a AL-PRI. Přerušované rozvody jsou neprůchozí."
-    },
-    "cat": "doc",
-    "label": "Plán lodi",
-    "origin": "SCH-3.1",
-    "date": "9 palub"
+      "note": "Výtah spojuje všechny paluby. Do komory BH-9-01 vede cesta pouze přes BH-8-09. Vnější průchody vedou přes AL-SEC a AL-PRI. Přerušované rozvody jsou neprůchozí. SB označuje stání pro člun."
+    }
   },
   {
     "id": "AUDIO_001",

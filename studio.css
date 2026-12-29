@@ -452,3 +452,13 @@ dialog blockquote i{color:var(--gold)}
  .deck small{margin-top:2px}
  .deck svg{width:23px}
 }
+
+.hero-copy .facts{margin-bottom:18px}
+.print-tip{font:12px/1.5 var(--mono);letter-spacing:.02em;color:#cad4dc;margin:0 0 13px}
+.archive-advice,.sample-note{color:var(--copy);font-size:16px;max-width:74ch;margin:26px 0 15px}
+.archive-advice strong{color:var(--gold2);font-weight:600}
+.trial .pair{margin-bottom:26px}
+.trial summary{color:var(--gold2)}
+.extras p a.under{display:inline;color:var(--gold2);text-decoration:underline;text-underline-offset:.18em}
+#hypothesis-note,.decision .rules{margin-top:12px;color:var(--copy)}
+@media(max-width:560px){.print-tip{font:13px/1.5 Syne,Arial,sans-serif;letter-spacing:0}.archive-advice,.sample-note{font-size:15px}}

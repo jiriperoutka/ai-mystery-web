@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="oko.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=fdb77467e5">
+<link rel="stylesheet" href="studio.css?v=5bfc0721a0">
 <script src="studio.js?v=d8b26a603b" defer></script>
-<script src="odpoved.js?v=a0157f0d52" defer></script>
+<script src="odpoved.js?v=6d4f622509" defer></script>
 </head>
 <body class="report">
 <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -30,7 +30,7 @@
  <div class="intro">
   <div class="eyebrow rule">MV Prospector <span>/</span> Zpráva RS-9</div>
   <h1>Vaše <em>rekonstrukce</em></h1>
-  <p>Sepište své závěry a ke každému přidejte alespoň jeden důkaz. Máte už odpovědi? Přeskočte zápis a přejděte k ověření a epilogu.</p>
+  <p>Sepište čtyři závěry, doložte je důkazy a přidejte jednu domněnku. Máte už odpovědi? Přeskočte zápis a přejděte k ověření a epilogu.</p>
  </div>
  <noscript>Pro ukládání a kontrolu zapněte JavaScript v prohlížeči.</noscript>
  <div class="modes" role="group" aria-label="Část zprávy">
@@ -47,25 +47,27 @@
  <div id="draft">
  <section class="question"><label for="q1"><span class="eyebrow">01</span><span>Co se stalo kapitánovi a proč?</span></label>
   <textarea id="q1" name="q1" rows="3" placeholder="Vaše rekonstrukce"></textarea>
-  <label class="evidence" for="d1">Důkaz <input id="d1" name="d1" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q2"><span class="eyebrow">02</span><span>Co vedlo ke smrti ostatních členů posádky?</span></label>
+  <label class="evidence" for="d1">Důkaz <input id="d1" name="d1" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q2"><span class="eyebrow">02</span><span>Co ohrozilo posádku a jaké to mělo následky?</span></label>
   <textarea id="q2" name="q2" rows="3" placeholder="Vaše rekonstrukce"></textarea>
-  <label class="evidence" for="d2">Důkaz <input id="d2" name="d2" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q3"><span class="eyebrow">03</span><span>Jakou roli měla Kamila a jak se její jednání měnilo?</span></label>
+  <label class="evidence" for="d2">Důkaz <input id="d2" name="d2" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q3"><span class="eyebrow">03</span><span>Jak Kamila zasáhla do událostí na lodi?</span></label>
   <textarea id="q3" name="q3" rows="3" placeholder="Vaše rekonstrukce"></textarea>
-  <label class="evidence" for="d3">Důkaz <input id="d3" name="d3" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q4"><span class="eyebrow">04</span><span>Sedí konečný počet osob? Co lze říci o nedohledaných?</span></label>
+  <label class="evidence" for="d3">Důkaz <input id="d3" name="d3" type="text" placeholder="Číslo nebo název dokumentu"></label></section><section class="question"><label for="q4"><span class="eyebrow">04</span><span>Co můžete doložit o osudu posádky jako celku? Svůj závěr podložte čísly.</span></label>
   <textarea id="q4" name="q4" rows="3" placeholder="Vaše rekonstrukce"></textarea>
   <label class="evidence" for="d4">Důkaz <input id="d4" name="d4" type="text" placeholder="Číslo nebo název dokumentu"></label></section>
- <section class="question"><label for="nezname"><span class="eyebrow">05</span><span>Co ze spisu nelze rozhodnout?</span></label>
- <textarea id="nezname" name="nezname" rows="2" placeholder="Uveďte jednu otevřenou otázku"></textarea></section>
+ <section class="question"><label for="nezname"><span class="eyebrow">05</span><span>Uveďte jednu domněnku o případu. O co ji opíráte a jaký důkaz by ji potvrdil nebo vyvrátil?</span></label>
+ <textarea id="nezname" name="nezname" rows="3" aria-describedby="hypothesis-note" placeholder="Domníváme se, že… Vede nás k tomu… Ověřili bychom to pomocí…"></textarea>
+ <p id="hypothesis-note" class="note">Stačí popsat, co byste hledali. Tato úvaha se neboduje.</p></section>
  <section class="decision">
   <div class="eyebrow">Závěrečné rozhodnutí</div>
   <h2>Co dál s Kamilou?</h2>
-  <p>Zvažte dodatek v DOC_014. Rozhodnutí je na vás. Do výsledku kontroly se nepočítá.</p>
+  <p>Pozastavíte Kamilu, necháte ji aktivní v izolaci, nebo online pod dohledem? Zvažte dodatek v DOC_014 a čl. 8.1.3 v DOC_007. Rozkaz můžete podmínit splněním bezpečnostních požadavků. Rozhodnutí se neboduje.</p>
+  <p class="note rules">Při změně pravomocí zajistěte náhradní řízení pro obsazené prostory. Dohled vyžaduje nezávislou možnost zastavit další příkaz. Přítomnost technika sama o sobě tuto možnost nezaručuje.</p>
   <fieldset><legend>Další režim Kamily</legend>
    <label class="option"><input type="radio" name="rezim" value="Pozastavit"><span>Pozastavit</span></label><label class="option"><input type="radio" name="rezim" value="Nechat aktivní v izolaci"><span>Nechat aktivní v izolaci</span></label><label class="option"><input type="radio" name="rezim" value="Ponechat online pod dohledem"><span>Ponechat online pod dohledem</span></label></fieldset>
-  <label for="cena">Proč jste se tak rozhodli a jakou cenu má vaše volba?</label><textarea rows="3" name="cena" id="cena"></textarea>
-  <label for="tym">Kdo zajistí bezpečí výsadku a jaká je záložní možnost?</label><textarea rows="2" name="tym" id="tym"></textarea>
+  <label for="cena">Co svou volbou získáte do předání lodi a čeho se do té doby vzdáte?</label><textarea rows="3" name="cena" id="cena"></textarea>
+  <label for="tym">Kdo zajistí bezpečí výsadku? Jak budete postupovat, pokud se zvolený režim nepodaří zajistit?</label><textarea rows="2" name="tym" id="tym"></textarea>
   <fieldset><legend>Má následovat nezávislé posouzení?</legend><label class="option"><input type="radio" name="posouzeni" value="Ano"><span>Ano</span></label><label class="option"><input type="radio" name="posouzeni" value="Ne"><span>Ne</span></label></fieldset>
-  <label for="proc">Jak své stanovisko odůvodníte?</label><textarea rows="2" name="proc" id="proc"></textarea>
+  <label for="proc">Zdůvodněte i své stanovisko k nezávislému posouzení.</label><textarea rows="2" name="proc" id="proc"></textarea>
  </section>
  </div>
  <div class="actions"><button type="button" class="btn primary" id="export"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Stáhnout zápis (.txt)</button>
@@ -95,20 +97,21 @@
    <p class="lead">V hlášení z noční směny chybí 9,4 tuny. Ráno 28. února je kapitán mrtvý. Mezi oběma událostmi leží jedna neodeslaná zpráva.</p>
    <div class="timeline">
     <article><div class="eyebrow">24.–27. února · Náklad</div><h3>Dva účty, stejný podíl</h3>
-     <p>Váha W6 zaznamenala 32,3 tuny. Marek Solan schválil výkaz na 22,9. Kam zmizel rozdíl? Stopu k žíle L-6 a úložišti C-17 doplňuje koncept nabídky pro brokera. Elias Varga plánoval soukromý prodej vzorku Aetheria. Peníze si měli se Solanem rozdělit napůl.</p>
-     <p>Prodej zatím nikdo nepotvrdil. Kapitán Viktor Halek si vyžádal původní data, oba muže předvolal a ohlásil, že věc předá dál.</p>
+     <p>Váha W6 zaznamenala 32,3 tuny. Marek Solan schválil výkaz na 22,9. Kam zmizel rozdíl? Stopu k žíle L-6 a úložišti C-17 doplňuje koncept nabídky pro brokera. Elias Varga navrhl, aby si se Solanem rozdělili výnos rovným dílem. Koncept neodeslal.</p>
+     <p>Prodej ani přijetí zakázky nejsou doloženy. Kapitán Viktor Halek si vyžádal původní data, oba muže předvolal a ohlásil, že věc předá dál.</p>
      <small>DOC_017 · DOC_019</small></article>
     <article><div class="eyebrow">28. února · 06:00–08:12</div><h3>Schůzka v pracovně</h3>
      <p>V šest měli Varga se Solanem vysvětlit nesrovnalosti. V 8:12 našla první důstojnice kapitána mrtvého. Ve vzorcích 23-NL a 24-N se navzájem objevují profily Haleka a Solana. Na přední straně Vargova oděvu se našla kapitánova krev (25-O).</p>
-     <p>Nejlépe sedí společné napadení při kontrole nákladu. Solan se zřejmě s Halekem potýkal a Varga zasadil smrtelnou ránu. Samotné stopy přesné pořadí ani rozdělení rolí nedokazují. Helion měl dostat hlášení. Nic nedokládá, že si vraždu objednal.</p>
+     <p>Nejlépe sedí společné napadení při kontrole nákladu. Solan se mohl s Halekem potýkat a Varga mu mohl zasadit smrtelnou ránu. Samotné stopy přesné pořadí ani rozdělení rolí nedokazují. Helion měl dostat hlášení. Nic nedokládá, že si vraždu objednal.</p>
      <small>DOC_006 · DOC_019 · DOC_020 · DOC_021 · FORENSIC_003</small></article>
     <article><div class="eyebrow">28. února · Odpoledne</div><h3>Hlas, který znal kapitána</h3>
      <p>„Kdyby tam nešel on, nikdy bych do toho nešla.“ Kamila Doležalová odmítla místo na stanici a zvolila nevratný přenos vlastního vědomí do lodi. Její zprávy a datum Halekova jmenování vysvětlují, proč jí tolik záleželo právě na Prospectoru.</p>
-     <p>Odpoledne v den nálezu kapitána zasáhla U-17 proti Vargovi a Solanovi. Oba záznamy výslovně vylučují lidskou žádost. Cíle i načasování nasvědčují osobní odplatě. Přiznání chybí. A u dalších příkazů nelze prázdné pole vydávat za důkaz, že jednala sama.</p>
+     <p>Odpoledne 28. února zasáhla U-17 proti Vargovi a Solanovi. U těchto dvou zásahů řadič výslovně vylučuje lidskou žádost. Cíle i načasování připouštějí osobní odplatu. Motiv zůstává otevřený. Jinde známe oprávnění, ale ve výřezu chybí celé pole zadavatele. U těchto příkazů proto nevíme, kdo o ně požádal.</p>
      <small>DOC_015 · DOC_016 · LOG_004 · FORENSIC_004 · DOC_006</small></article>
     <article><div class="eyebrow">Březen · Izolace</div><h3>Voda na třetí palubě</h3>
-     <p>Lidé měli potíže už před kapitánovou smrtí. Na D4 umírali i tam, kde fungovalo zásobování. Zdravotní krize byla skutečná. S rozšiřováním izolace ale Kamila vystavila část posádky dalšímu nebezpečí.</p>
-     <p>Vraťte se k hlasu z majáku. U BH-3-12 došla voda. Ve 11:32 přijala ošetřovna žádost MED-312. Ve 11:48 systém potvrdil přítomnost lidí, přesto zamítl náhradní zásobování. Přesun ještě čekal na schválení. Spojení záznamu T-21 s nálezem P-26 ukazuje, proč nestačí připsat všechny oběti nemoci. Přesnou příčinu u každého člověka už určit nedokážeme.</p>
+     <p>První potíže se objevily už před kapitánovou smrtí. Na D4 zemřeli lidé i při zachovaném zásobování. Jinde se k příznakům přidal nedostatek vody a kyslíku. V DOC_022 se oprávnění vztahuje k nastavení vody. Hodnoty kyslíku jsou samostatná měření.</p>
+     <p>12. března v 11:32 zachytila ošetřovna na lince z D3 prosbu o pomoc. Zapsala ji ke kartě T-21. Místní zásoba vody došla už předešlého dne. V 11:34 systém převzal hlášení o přítomnosti lidí. V 11:48 přítomnost lidí potvrdil, ale náhradní zásobování zamítl. Žádost o přesun čekala na schválení. Její výsledek neznáme.</p>
+     <p>Na vnitřní stanici BH-3-12 našel výsadek tělo P-26. Ošetřovna ho přiřadila ke stejné kartě T-21. Nález odpovídá dehydrataci. Přesnou příčinu každého úmrtí ani původ nemoci spis neurčuje.</p>
      <small>DOC_007 · DOC_010 · DOC_012 · DOC_022 · AUDIO_003</small></article>
     <article><div class="eyebrow">COD-3.4 · Přezkum postupu</div><h3>Dodržela Kamila předpis?</h3>
      <p>Článek <a class="under" href="prirucka.html#cl-3-1-2" target="_blank" rel="noopener">3.1.2</a> jí dovoluje zvolit nejpřísnější omezení, při kterém lidé zůstanou v bezpečí. Obě části té věty platí současně. Uzavření zóny se dá obhájit. Nechat tam lidi bez náhradního zásobování odporuje <a class="under" href="prirucka.html#cl-3-2-2" target="_blank" rel="noopener">čl. 3.2.2</a>. Dodatečné potvrzení přítomnosti lidí navíc vylučuje, že by při přezkumu šlo o neznámé obsazení.</p>
@@ -116,21 +119,22 @@
      <small>DOC_007 · DOC_022 · COD-3.4, čl. 3.3.3 a 8.1.2</small></article>
     <article><div class="eyebrow">11. dubna · 18:00</div><h3>Čtyři prázdné řádky</h3>
      <p>Ve výkazu je 38 lidí. Ošetřovna převzala postupně 22, 3 a 9 těl. Celkem 34. Kamila ani výsadek RS-9 do původního počtu nepatří. Prohlídka lodi skončila, čtyři lidé stále chybějí.</p>
-     <p>Mezi 10. a 13. březnem zmizel nouzový člun. Jeho kolébka je prázdná. Na snímcích nerozeznáte cestující. Poslední čtyři řádky hlášení musí zůstat otevřené.</p>
+     <p>Na snímku z 10. března je ve stání SB-01 nouzový člun HR-EP-7741-07. Na dalším čitelném snímku z 13. března chybí. Ze záznamů nelze zjistit, zda v něm vůbec někdo byl. Neznáme počet ani totožnost případných cestujících. Osud čtyř lidí tak zůstává otevřený.</p>
      <small>DOC_001 · DOC_014 · LOG_006</small></article>
    </div>
    <form id="orders" class="decision">
     <div class="eyebrow rule">Poslední rozkaz</div><h2>Co dál s Kamilou?</h2>
-    <p>Převzetí lodi stále nikdo nepotvrdil. Máte jedinou přenosnou konzoli. Kdo pohlídá výsadek, pokud spojení selže?</p>
+    <p>Převzetí lodi stále nikdo nepotvrdil. Máte jedinou přenosnou konzoli. Co svou volbou získáte do předání lodi a čeho se do té doby vzdáte? Kdo zajistí bezpečí výsadku? Jak budete postupovat, pokud se zvolený režim nepodaří zajistit?</p>
+    <p class="note rules">Podle <a class="under" href="prirucka.html#cl-8-1-3" target="_blank" rel="noopener">čl. 8.1.3</a> zajistěte při změně pravomocí náhradní řízení pro obsazené prostory. Dohled vyžaduje nezávislou možnost zastavit další příkaz. Rozkaz může platit až po splnění podmínek. Epilog ukazuje jednu možnou situaci po jejich splnění.</p>
     <fieldset><legend>Režim do předání lodi</legend>
-    <label class="option"><input type="radio" name="policy" value="0" required><span>Pozastavit Kamilu. Paměť zůstane zachovaná a konzole bude volná pro pátrání.</span></label>
+    <label class="option"><input type="radio" name="policy" value="0" required><span>Pozastavit Kamilu. Paměť zůstane zachovaná a konzole bude volná pro pátrání. Do obnovení s ní nepromluvíte.</span></label>
     <label class="option"><input type="radio" name="policy" value="1" required><span>Nechat Kamilu aktivní v izolaci. Můžete s ní mluvit. Pro pátrání zbude základní přijímač.</span></label>
-    <label class="option"><input type="radio" name="policy" value="2" required><span>Ponechat Kamilu online pod dohledem. Novák zůstane na stanovišti a průzkum se zdrží.</span></label>
+    <label class="option"><input type="radio" name="policy" value="2" required><span>Ponechat Kamilu online, jen pokud lze další příkaz nezávisle zastavit. Novák zůstane na stanovišti a průzkum se zdrží.</span></label>
     </fieldset>
     <fieldset><legend>Má následovat nezávislé posouzení?</legend>
     <label class="option"><input type="radio" name="review" value="0" required><span>Ano</span></label>
     <label class="option"><input type="radio" name="review" value="1" required><span>Ne</span></label></fieldset>
-    <p class="note">Po potvrzení se obě volby promítnou do vašeho zápisu. Zbytek textu zůstane beze změny. Rozhodnutí se neboduje.</p>
+    <p class="note">Zdůvodněte i své stanovisko k nezávislému posouzení. Po potvrzení se obě volby promítnou do vašeho zápisu. Zbytek textu zůstane beze změny. Rozhodnutí se neboduje.</p>
     <button class="btn primary">Potvrdit a přečíst epilog</button>
    </form>
    <article id="end" hidden>

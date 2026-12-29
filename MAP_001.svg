@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1350" viewBox="0 0 1680 1350" role="img" aria-labelledby="t d">
 <title id="t">MV Prospector · Dispoziční schéma SCH-3.1</title>
-<desc id="d">Výtah spojuje všechny paluby. Do komory BH-9-01 vede cesta pouze přes BH-8-09. Vnější průchody vedou přes AL-SEC a AL-PRI. Přerušované rozvody jsou neprůchozí. D1. Můstek / Velení. BH-1-01 / Pracovna kapitána. D2. Kajuty důstojníků / Ubytování. ARCH-2 / Trezor záznamů. D3. BH-3-07 / Obytná chodba. BH-3-12 / Blok kajut / GEO-11. D4. MED-4 / Ošetřovna. GEO LAB / Laboratoř. D5. BH-5-02 / Velín těžby. AL-SEC / Přechod D5–6. D6. Linka / váha W6 / Příjem horniny. PROC-6 / Zpracování. D7. C-17 / Náklad. SB-01 / Kolébka v hangáru / AL-PRI. D8. ENG / Strojovna. BH-8-09 / Přístup k jádru. D9. Technické zázemí / Servis. BH-9-01 / Komora jádra.</desc>
+<desc id="d">Výtah spojuje všechny paluby. Do komory BH-9-01 vede cesta pouze přes BH-8-09. Vnější průchody vedou přes AL-SEC a AL-PRI. Přerušované rozvody jsou neprůchozí. SB označuje stání pro člun. D1. Můstek / Velení. BH-1-01 / Pracovna kapitána. D2. Kajuty důstojníků / Ubytování. ARCH-2 / Trezor záznamů. D3. BH-3-07 / Obytná chodba. BH-3-12 / Blok kajut / GEO-11. D4. MED-4 / Ošetřovna. GEO LAB / Laboratoř. D5. BH-5-02 / Velín těžby. AL-SEC / Přechod D5–6. D6. Linka / váha W6 / Příjem horniny. PROC-6 / Zpracování. D7. C-17 / Náklad. Hangár · SB-01 / stání pro člun · AL-PRI / přechodová komora. D8. ENG / Strojovna. BH-8-09 / Přístup k jádru. D9. Technické zázemí / Servis. BH-9-01 / Komora jádra.</desc>
 
 <rect x="0" y="0" width="1680" height="1350" rx="0" fill="#071521" stroke="none" stroke-width="1"/>
 <path d="M20 18V1332" stroke="#102332" stroke-width="1" stroke-linejoin="round" fill="none" />
@@ -871,8 +871,8 @@
 <path d="M8 27V17Q8 7 24 7t16 10v10q0 8-16 8T8 27ZM9 20h30M15 14h5m7 0h5M4 28v5l8 8h24l8-8v-5M15 35v6m18-6v6" stroke="#9bcede" stroke-width="2.8" stroke-linejoin="round" fill="none" stroke-linecap="round"/>
 </g>
 <path d="M980 841v54" stroke="#426779" stroke-width="1.5" stroke-linejoin="round" fill="none" />
-<text x="998" y="865" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="33" font-weight="700" letter-spacing="0" fill="#f2f8ff">Kolébka v hangáru</text>
-<text x="999" y="896" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="24" font-weight="700" letter-spacing="0" fill="#70ecdf">SB-01   /   AL-PRI</text>
+<text x="998" y="865" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" letter-spacing="0" fill="#f2f8ff">Hangár · SB-01 / stání pro člun</text>
+<text x="999" y="896" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="22" font-weight="700" letter-spacing="0" fill="#9bcede">AL-PRI / přechodová komora</text>
 <path d="M1401 835h14v14" stroke="#9bcede" stroke-width="1.8" stroke-linejoin="round" fill="none" />
 </g>
 <path d="M682 868H898" stroke="#163f48" stroke-width="15" stroke-linejoin="round" fill="none" />
@@ -1015,7 +1015,7 @@
 <text x="846" y="1198" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" letter-spacing="0" fill="#f2f8ff">Neprůchozí rozvody</text>
 <text x="1630" y="1198" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#a5c1cf">Křížení není přestupní bod.</text>
 <path d="M54 1226H1626" stroke="#426779" stroke-width="1" stroke-linejoin="round" fill="none" />
-<text x="54" y="1268" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#9bcede">BH   přepážka      /      AL   komora      /      SB   kolébka      /      LS   podpora života</text>
+<text x="54" y="1268" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#9bcede">BH   přepážka      /      AL   komora      /      SB   stání pro člun      /      LS   podpora života</text>
 <text x="54" y="1309" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#a5c1cf">Orientační výřez z palubních plánů. Schéma není v měřítku. Provozní stav uvádějí deníky jednotlivých jednotek.</text>
 <text x="1628" y="1309" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="23" font-weight="700" letter-spacing="1" fill="#9bcede">HR-7741-LPEV</text>
 </svg>
