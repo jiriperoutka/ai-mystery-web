@@ -156,7 +156,9 @@ function imageBody(r){
  const caption=el('figcaption','',r.caption||'SCH-3.1 / MV PROSPECTOR'),rail=el('div','rail');
  img.src=r.image;img.alt=r.label+' · '+r.origin;img.draggable=false;
  let scale=1,drag=null;
- function apply(newScale){
+ let clearDeck=null;
+ function apply(newScale,focusDeck=false){
+   if(!focusDeck&&clearDeck)clearDeck();
    const x=(fig.scrollLeft+fig.clientWidth/2)/Math.max(1,fig.scrollWidth);
    const y=(fig.scrollTop+fig.clientHeight/2)/Math.max(1,fig.scrollHeight);
    scale=Math.max(1,Math.min(6,newScale));
@@ -179,6 +181,57 @@ function imageBody(r){
  const foot=el('div','image-info');foot.append(caption,tools);
  content.append(fig,foot);apply(1);
  if(r.map){
+  content.classList.add('blueprint');
+  const panel=el('div','deck-panel'), grid=el('div','deck-keys'), readout=el('div','deck-readout');
+  const whole=el('a','drawing-link','Otevřít celý výkres ↗');
+  whole.href=r.image;whole.target='_blank';whole.rel='noopener';
+  whole.setAttribute('aria-label','Otevřít celý výkres v nové kartě');
+  attr(grid,'role','group');attr(grid,'aria-label','Výběr paluby');
+  attr(readout,'aria-live','polite');attr(readout,'aria-atomic','true');
+  const keyGroup=[];
+  const labels=r.map.rows.slice(1);
+  const marker=el('span','deck-marker');
+  marker.hidden=true;attr(marker,'aria-hidden','true');rail.append(marker);
+  const focusDeck=(index,wing=0)=>{
+    const w=fig.clientWidth,h=fig.clientHeight,y=238+index*105+(index===8?18:0);
+    const fit=Math.max(1,Math.min(w,h*1680/1350));
+    const target=wing?Math.max(990,Math.min(1750,2.55*w)):w>=740?w:Math.min(995,2.1*w);
+    apply(Math.max(1,Math.min(5,target/fit)),true);
+    const width=Math.min(rail.clientWidth,rail.clientHeight*1680/1350);
+    const u=width/1680,x=wing<0?420:wing>0?1170:840;
+    const pos=(rail.clientHeight-1350*u)/2+y*u;
+    fig.scrollLeft=(rail.clientWidth-w)/2+(x-840)*u;
+    fig.scrollTop=pos-h/2;
+    marker.style.top=pos+'px';marker.style.width=width*.95+'px';marker.style.height=(98*u)+'px';
+    marker.hidden=false;
+  };
+  const select=(index)=>{
+    keyGroup.forEach((b,j)=>attr(b,'aria-pressed',j===index));
+    readout.replaceChildren();marker.hidden=true;
+    if(index<0){
+      readout.append(el('strong','','Devět palub'),el('p','','Vyberte palubu a pak klepněte na větev, kterou chcete přiblížit.'));
+      return
+    }
+    const [n,left,right]=labels[index];
+    for(const [tag,txt,wing] of [['Levá větev',left,-1],['Pravá větev',right,1]]){
+      const part=button(tag+' · '+txt,null,()=>{
+        focusDeck(index,wing);
+        for(const item of readout.children)attr(item,'aria-pressed',item===part)
+      });
+      part.append(el('strong','',tag),el('span','',txt));
+      attr(part,'aria-pressed',false);readout.append(part)
+    }
+    focusDeck(index);
+  };
+  labels.forEach(([n],i)=>{
+    const b=button('Paluba D'+n,null,()=>select(i));
+    b.textContent='D'+n;keyGroup.push(b);grid.append(b)
+  });
+  clearDeck=()=>select(-1);
+  clearDeck();
+  panel.append(el('div','deck-title','Paluby'),grid,readout,tools,whole);
+  fig.setAttribute('aria-label','Schéma lodi. Pro posun přiblíženého výkresu použijte šipky.');
+  content.replaceChildren(fig,panel);
   const trans=el('details');trans.append(el('summary','','Textový přehled palub'),table(r.map.rows),el('p','',r.map.note));content.append(trans)
  }
  return content

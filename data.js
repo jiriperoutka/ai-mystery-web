@@ -76,7 +76,7 @@ const ARCHIVE = [
     "title": "Dispoziční schéma SCH-3.1",
     "type": "map",
     "text": "",
-    "image": "MAP_001.svg",
+    "image": "MAP_001.svg?v=c00080c774",
     "map": {
       "rows": [
         [

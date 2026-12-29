@@ -141,7 +141,7 @@ footer{border-top:1px solid var(--line);background:#06090d}
 .card img,.card:after,.card:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .card img{object-fit:cover;z-index:-2;transition:transform .65s cubic-bezier(.25,.55,.3,1)}
 .card.signal img{object-position:86% 50%}
-.card.map img{object-position:50% 30%;filter:grayscale(1) invert(.9) sepia(.2)}
+.card.map img{object-position:50% 32%;opacity:.78}
 .card:before{content:"";z-index:-1;background:linear-gradient(0deg,#020609f5,transparent 49%,#03070b0a 67%,#03070b8c)}
 .card:after{content:"";border:1px solid #d1e4ed36;border-radius:inherit;box-sizing:border-box;transition:border-color .25s}
 .tag{gap:9px;color:#fff;font-size:12px;letter-spacing:.09em;text-shadow:0 1px 5px #000,0 0 12px #000}
