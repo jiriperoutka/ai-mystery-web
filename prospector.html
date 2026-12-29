@@ -4,62 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MV Prospector · AI Mystery Studio</title>
-<meta name="description" content="Česká sci-fi detektivka pro jednoho nebo dva hráče. Získejte spis výsadku RS-9, přehrajte si ukázku a ověřte závěry.">
+<meta name="description" content="Převezměte velení výsadku RS-9. Česká sci-fi detektivka pro jednoho nebo dva hráče.">
+<meta name="theme-color" content="#080c11">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0e0e">
-<link rel="icon" href="favicon.ico">
-<link rel="preload" href="InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css">
-<script src="studio.js" defer></script>
+<link rel="icon" href="oko.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=3f73bdadf3">
+<script src="studio.js?v=fc2f6c0528" defer></script>
 
 </head>
 <body class="detail">
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <header><div class="wrap bar">
- <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
-<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
-<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
-<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
-<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+ <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
  <nav id="menu" aria-label="Hlavní navigace">
-  <a href="index.html#pripady">Případy</a><a href="#zacatek">Jak začít</a><a href="archiv.html">Palubní archiv</a>
+  <details class="cases"><summary>Případy <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary>
+   <div class="picker"><a href="prospector.html"><img src="hero_ship.jpg" alt=""><span><small>01 / Sci-fi</small>MV Prospector</span></a></div>
+  </details><a href="#zacatek">Jak začít</a><a href="archiv.html">Palubní archiv</a>
  </nav>
  <a class="btn outline top-action" href="overeni.html"><svg class="icon i-pen" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 3 3M5 16l-1 4 4-1L21 6l-3-3L5 16ZM13 20h8"/></svg>Zadat odpověď</a>
  <button class="toggle" aria-expanded="false" aria-label="Nabídka" aria-controls="menu"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
 </div></header>
 <main id="obsah">
-<section class="space">
- <div class="wrap briefing">
-  <img class="vessel" src="hero_ship.jpg" width="1168" height="784" alt="Těžební loď MV Prospector v hlubokém vesmíru">
-  <div class="mission">
-   <div class="eyebrow rule">Případ 01 <span>/</span> Sci-fi detektivka</div>
-   <h1>MV <em>Prospector</em></h1>
+<section class="hero">
+ <div class="scene"><img class="keyart" src="mustek.webp" width="1903" height="826" fetchpriority="high" alt="Prázdné křeslo kapitána na můstku Prospectoru"></div>
+ <div class="wrap stage">
+  <div class="hero-copy">
+   <div class="eyebrow rule">Případ 01 <span>/</span> Výsadek RS-9</div>
+   <h1>MV Prospector</h1>
+   <p class="lead">„Vítejte… na palubě MV Prospector.“</p>
+   <p>Hlas patří Kamile. Velíte záchrannému týmu. Zjistěte, co se stalo s posádkou, a rozhodněte, jestli Kamile svěříte loď.</p>
    <ul class="facts">
  <li><svg class="icon i-people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>1–2 hráči</li><li><svg class="icon i-time" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90–120 min</li><li><svg class="icon i-level" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4h2v4zm7 0V10h2v10zm7 0V4h2v16Z"/></svg>Středně těžká</li><li>15+</li>
 </ul>
-   <p class="lead">Z tísňového volání zbylo 47 sekund. Na palubě vás vítá jediný hlas. Patří Kamile, lodní inteligenci.</p>
-   <p>Velíte výsadku RS-9. Zjistěte, co se stalo s&nbsp;38 členy posádky, a rozhodněte o dalším osudu Kamily.</p>
    <div class="actions"><a class="btn primary" href="MV_Prospector_CS.zip" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Stáhnout hru</a>
-   <a class="under" href="#zacatek">Jak začít</a></div>
+   <a class="btn outline" href="#zacatek"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>Jak začít</a></div>
    <div class="spec">ZIP · 7,3 MB · česky · edice Semi-High</div>
   </div>
-  <div class="sample">
-   <audio id="clip" src="majak.mp3" preload="none"></audio>
-   <button data-audio="clip" aria-pressed="false" aria-label="Přehrát ukázku tísňového volání">
-    <span class="listen"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></span>
-    <span class="clip-name">Tísňové volání · ukázka</span>
-    <span class="wave" aria-hidden="true"></span><span class="duration">0:12</span>
-   </button>
-   <details><summary>Přepis dramatizace</summary>
-    <p>„Mayday! Mayday! Tady Prospector, voláme o pomoc. [Výpadek] Ta izolace… Tohle je proti předpisům! Na třetí palubě už nemají vodu! [Šum] Slyší nás někdo?“</p>
-    <p>Pro vyšetřování použijte původní přepis AUDIO_003 ve spisu.</p>
-    <p class="credit">Syntetický hlas Kasandra · Ondřej Šimek · <a href="hlas.txt">Zdroj a úpravy</a></p>
-   </details>
-  </div>
+  
+<div class="radio">
+ <audio id="clip" src="majak.mp3" preload="none"></audio>
+ <div class="captions" aria-hidden="true" hidden><small>Dramatizace</small><span></span></div>
+ <button class="listen" aria-label="Přehrát ukázku tísňového volání"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button>
+ <div class="track">
+  <div class="track-label"><span><i></i>Tísňové volání</span><time>0:12</time></div>
+  <div class="wave"><input type="range" aria-label="Pozice v nahrávce" min="0" max="11.92" step="0.01" value="0"></div>
+ </div>
+ <button class="transcript" title="Přepis dramatizace" aria-label="Přepis dramatizace"><svg class="icon i-doc" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg></button>
+ <dialog id="transcript" aria-labelledby="trans-title">
+  <button class="circle close" aria-label="Zavřít přepis" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="eyebrow">Dramatizace · 12 s</div><h2 id="trans-title">Tísňové volání</h2>
+  <blockquote>„Mayday! Mayday! Tady Prospector, voláme o pomoc. <i>[Výpadek]</i> Ta izolace… Tohle je proti předpisům! Na třetí palubě už nemají vodu! <i>[Šum]</i> Slyší nás někdo?“</blockquote>
+  <p>Pro vyšetřování použijte původní přepis 47 sekund záznamu ve spisu AUDIO_003.</p>
+  <p class="note">Syntetický hlas Kasandra · Ondřej Šimek · <a class="under" href="hlas.txt">Zdroj a úpravy</a></p>
+ </dialog>
+</div>
  </div>
 </section>
 <div class="wrap">
+ <section class="sample" id="ukazka">
+  <div class="heading"><h2>První stopa</h2><span></span><div class="eyebrow">Na zkoušku · 1 min</div></div>
+  <div class="pair">
+   <blockquote><div class="eyebrow"><svg class="icon i-signal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg>AUDIO_003 · Přepis majáku</div>„…izolace… mimo postup… paluba tři nemá vodu…“</blockquote>
+   <blockquote><div class="eyebrow"><svg class="icon i-doc" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>DOC_007 · Karanténa, čl. 3.2</div>„Před odpojením rozvodu musí být zajištěna náhradní podpora nebo přesun osob.“</blockquote>
+  </div>
+  <details class="trial">
+   <summary>Co z těchto dvou úryvků dokážete vyvodit?</summary>
+   <fieldset><legend>Vyberte nejsilnější závěr.</legend>
+    <label class="option"><input type="radio" name="first" value="0"><span>Karanténa dovoluje dočasně odpojit vodu i bez náhrady.</span></label>
+    <label class="option"><input type="radio" name="first" value="1"><span>Je důvod prověřit, zda někdo zajistil náhradní zásobování nebo přesun lidí.</span></label>
+    <label class="option"><input type="radio" name="first" value="2"><span>Kamila vědomě porušila předpisy.</span></label>
+   </fieldset>
+   <p id="hint" class="feedback" role="status"></p>
+  </details>
+ </section>
 <section id="zacatek" class="block split">
  <div><h2>Jak začít</h2><p class="note">Doporučeno od 15 let. Obsahuje úmrtí, nemoc, izolaci, stopy násilí a fotografii místa nálezu těla.</p></div>
  <div>
@@ -81,7 +98,7 @@
  <div class="heading"><h2>Po dohrání</h2><span></span></div>
  <div class="extras">
   <div><div class="eyebrow"><svg class="icon i-pen" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6 3 3M5 16l-1 4 4-1L21 6l-3-3L5 16ZM13 20h8"/></svg>Zpráva RS-9</div><h3>Vaše rekonstrukce</h3>
-   <p>Zapište, co jste odhalili. Pokud už jste případ probrali ústně, můžete rovnou přejít ke kontrole závěrů.</p>
+   <p>Zapište, co jste odhalili. Pokud už jste případ probrali ústně, můžete přejít rovnou ke kontrole a vybrat si vlastní konec příběhu.</p>
    <a class="btn primary" href="overeni.html">Zadat odpověď</a></div>
   <div><div class="eyebrow"><svg class="icon i-archive" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v12h16V8M2 4h20v4H2zm8 8h4"/></svg>23 položek navíc</div><h3>Palubní archiv</h3>
    <p>Prohlédněte si další snímky, dokumenty a přepisy z lodi. Najdete je i v balíčku. K vyřešení případu je nepotřebujete.</p>
@@ -89,12 +106,7 @@
  </div>
 </section>
 </div></main>
-<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
-<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
-<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
-<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
-<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
 <div><a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a><a href="index.html#soukromi">Soukromí</a></div>
 <small>© 2026 AI Mystery Studio</small></div></footer>
 </body></html>

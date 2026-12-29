@@ -86,6 +86,7 @@
   });
 
   function select(mode, scroll) {
+    if (mode === "zapis" && !story.hidden) hideEnding();
     for (const tab of tabs) {
       const active = tab.dataset.mode === mode;
       tab.setAttribute("aria-pressed", String(active));
@@ -178,6 +179,7 @@
   function clearFeedback() {
     quiz.querySelectorAll(".feedback").forEach(el => {el.hidden = true});
     result.hidden = true;
+    quiz.querySelector(".open-story").hidden = true;
   }
   quiz.addEventListener("change", clearFeedback);
   quiz.addEventListener("reset", () => {
@@ -210,7 +212,83 @@
     });
     result.append(link);
     result.hidden = false;
+    quiz.querySelector(".open-story").hidden = false;
     result.focus();
     result.scrollIntoView({block:"center"});
   });
+
+  const story = get("story");
+  const warning = get("warning");
+  const choices = { policy: "rezim", review: "posouzeni" };
+  const branches = [
+    ["Minuta ticha",
+     "„Až mě zase pustíte,“ řekne Kamila, „řeknete mi, kolik času uběhlo?“",
+     "Potvrdíte pozastavení. Novák zkontroluje uloženou paměť, odpojí konzoli a podá ji Voigtové. Ještě na chodbě slyšíte, jak rozbaluje anténu.",
+     "První průchod okolím lodi skončí bez odpovědi. Na můstku se zatím nikdo nepohnul. Na kus papíru napíšete přesný čas. Přilepíte ho na spodní okraj obrazovky, aby na něj příští směna viděla."],
+    ["Hlas v kufříku",
+     "Novák zvedne víko přenosné konzole. „Už mě slyšíte?“ zeptá se Kamila. Její hlas poprvé přichází z jediného místa.",
+     "„Slyšíme. Co teď vidíte vy?“",
+     "„Nic.“",
+     "Voigtová si bere základní přijímač. Bude s ním muset projít jednotlivá pásma postupně. Když se průlez zavře, přisunete si k otevřenému kufříku židli.",
+     "„Začneme tím ránem,“ řeknete. „Co jste chtěla Viktorovi říct?“"],
+    ["Druhá směna",
+     "Novák si sundá batoh. Přes vysílačku se omluví Voigtové, že s ní zatím nemůže ven. Zůstane u stanoviště, dokud ho někdo nevystřídá.",
+     "„Mohu vám s něčím pomoci?“ ozve se z celé paluby.",
+     "„Můžete mi říct, kde jste je naposledy viděla. Každého zvlášť.“",
+     "Na obrazovce se objeví plán lodi. Novák přes něj položí průhlednou fólii. Všechny značky, které mu Kamila nadiktuje, si zakreslí vlastní rukou."]
+  ];
+  const endings = [
+    "K žádosti o nezávislé posouzení přikládáte původní záznamy i vlastní rozkaz. Do kolonky pro svědky připíšete ještě jedno jméno. Kamila Doležalová.",
+    "Žádost o nezávislé posouzení necháte nevyplněnou. Pod rozkazem jsou dvě linky pro podpis. Podepíšete první. Druhá zůstane prázdná."
+  ];
+  function focusHeading(area) {
+    const title = area.querySelector("h2");
+    title.focus({preventScroll:true});
+    area.scrollIntoView({block:"start"});
+  }
+  function hideEnding() {
+    story.hidden = true;
+    story.replaceChildren();
+    const hasQuiz = !!get("items").children.length;
+    warning.hidden = hasQuiz;
+    quiz.hidden = !hasQuiz;
+  }
+  function openEnding() {
+    warning.hidden = quiz.hidden = true;
+    story.replaceChildren(get("ending").content.cloneNode(true));
+    story.hidden = false;
+    const orders = get("orders"), end = get("end");
+    const fields = name => [...draft.querySelectorAll('input[name="' + choices[name] + '"]')];
+    for (const name of Object.keys(choices)) {
+      const ix = fields(name).findIndex(f => f.checked);
+      if (ix !== -1) orders.elements[name].value = String(ix);
+    }
+    story.querySelector(".return").addEventListener("click", () => {
+      hideEnding();
+      select("kontrola", true);
+    });
+    orders.addEventListener("submit", e => {
+      e.preventDefault();
+      const values = new FormData(orders);
+      for (const name of Object.keys(choices)) fields(name)[values.get(name)].checked = true;
+      store();
+      const [title, ...lines] = branches[values.get("policy")];
+      end.querySelector("h2").textContent = title;
+      const text = end.querySelector(".ending-text");
+      text.replaceChildren(...lines.map(t => node("p",t)), node("p",endings[values.get("review")],"closing"),
+        node("small",status.textContent,"note"));
+      orders.hidden = true;
+      end.hidden = false;
+      focusHeading(end);
+    });
+    get("reconsider").addEventListener("click", () => {
+      end.hidden = true;
+      orders.hidden = false;
+      orders.querySelector("input:checked").focus({preventScroll:true});
+      orders.scrollIntoView();
+    });
+    get("review-report").addEventListener("click", () => select("zapis",true));
+    focusHeading(story);
+  }
+  document.querySelectorAll(".open-story").forEach(b => b.addEventListener("click", openEnding));
 })();

@@ -1,85 +1,152 @@
 "use strict";
 (() => {
-  const menu = document.getElementById("menu");
-  const toggle = document.querySelector(".toggle");
+  const $ = (s, scope=document) => scope.querySelector(s);
+  const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
+  const menu = $("#menu"), cases = $(".cases"), toggle = $(".toggle");
   function nav(open) {
-    menu.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("expanded",open);
+    toggle.setAttribute("aria-expanded",String(open));
+    if (!open) cases.open = false;
   }
-  toggle.addEventListener("click", () => nav(!menu.classList.contains("open")));
+  toggle.addEventListener("click", () => nav(!menu.classList.contains("expanded")));
   document.addEventListener("click", e => {
-    if (!toggle.contains(e.target)) nav(false);
+    if (!cases.contains(e.target)) cases.open = false;
+    if (!toggle.contains(e.target) && (!menu.contains(e.target) || e.target.closest("a"))) nav(false);
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && menu.classList.contains("open")) {
-      nav(false);
-      toggle.focus();
-    }
+    if (e.key !== "Escape") return;
+    if (cases.open) { cases.open = false; $("summary", cases).focus(); }
+    else if (menu.classList.contains("expanded")) {nav(false);toggle.focus();}
+  });
+  document.addEventListener("focusin", e => {
+    if (!cases.contains(e.target)) cases.open = false;
+    if (!toggle.contains(e.target) && !menu.contains(e.target)) nav(false);
   });
   function privacy() {
-    const details = document.getElementById("soukromi");
-    if (details && location.hash === "#soukromi") details.open = true;
+    if (location.hash === "#soukromi" && $("#soukromi")) $("#soukromi").open = true;
   }
+  window.addEventListener("hashchange",privacy);
   privacy();
-  window.addEventListener("hashchange", privacy);
-  document.querySelector('a[href="#soukromi"]')?.addEventListener("click", () => {
-    document.getElementById("soukromi").open = true;
-  });
-
-  const forest = document.getElementById("forest");
-  if (forest) {
-    document.querySelector(".atmos").hidden = false;
-    const motion = document.getElementById("motion");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let requested = !reduced.matches && !navigator.connection?.saveData;
-    function updatePlay() {
-      motion.classList.toggle("playing", !forest.paused);
-      motion.title = forest.paused ? "Přehrát video" : "Pozastavit video";
-      motion.setAttribute("aria-label", motion.title);
-    }
-    function playScene() {
-      if (!requested || document.hidden) forest.pause();
-      else forest.play().catch(updatePlay);
-    }
-    forest.addEventListener("play", updatePlay);
-    forest.addEventListener("pause", updatePlay);
-    forest.querySelector("source").addEventListener("error", () => {motion.hidden = true});
-    motion.addEventListener("click", () => {
-      requested = forest.paused;
-      playScene();
+  for (const dialog of $$("dialog")) {
+    $("[data-close]",dialog)?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      if (e.target !== dialog) return;
+      const b = dialog.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
     });
-    document.addEventListener("visibilitychange", playScene);
-    reduced.addEventListener("change", () => { if (reduced.matches) {requested = false; playScene()} });
-    playScene();
   }
-
-  document.querySelectorAll("button[data-audio]").forEach(button => {
-    const media = document.getElementById(button.dataset.audio);
-    const ambient = media.id === "fog";
-    const wave = button.querySelector(".wave");
-    if (ambient) media.volume = .35;
-    function updateSound() {
-      button.setAttribute("aria-pressed", String(!media.paused));
-      button.title = ambient
-        ? (media.paused ? "Zapnout zvuk prostředí" : "Vypnout zvuk prostředí")
-        : (media.paused ? "Přehrát ukázku tísňového volání" : "Pozastavit ukázku");
-      if (!ambient) button.setAttribute("aria-label", button.title);
+  const audio = $("#clip");
+  if (audio) {
+    const player = $(".radio"), play = $(".listen"), range = $(".wave input"), caption = $(".captions");
+    const lines = [[0,"Mayday! Mayday!"], [1.76,"Tady Prospector, voláme o pomoc."],
+      [3.93,"[Výpadek]"],[4.45,"Ta izolace… Tohle je proti předpisům!"],
+      [7.23,"Na třetí palubě už nemají vodu!"],[9.25,"[Šum]"],[9.78,"Slyší nás někdo?"]];
+    const format = t => "0:" + String(t).padStart(2,"0");
+    let pending = null;
+    function sync() {
+      const duration = audio.duration || 11.92;
+      const time = pending ?? (audio.ended ? 0 : audio.currentTime);
+      const active = !audio.paused && !audio.ended;
+      player.classList.toggle("playing",active);
+      play.setAttribute("aria-label",(active ? "Pozastavit" : "Přehrát") + " ukázku tísňového volání");
+      range.max = duration;
+      range.value = time;
+      range.setAttribute("aria-valuetext",Math.round(time) + " z 12 sekund");
+      range.parentNode.style.setProperty("--progress",100 * time / duration + "%");
+      $("time",player).textContent = format(Math.ceil(duration - time));
+      caption.hidden = !active;
+      if (active) $("span",caption).textContent = lines.filter(([start]) => start <= time).pop()[1];
     }
-    function unavailable() {
-      button.hidden = true;
-      if (!ambient) button.nextElementSibling.open = true;
+    function error() {
+      caption.hidden = false;
+      $("span",caption).textContent = "Zvuk se nepodařilo přehrát. Zkuste přepis vedle stopy.";
     }
-    button.addEventListener("click", () => {
-      if (media.paused) media.play().catch(unavailable);
-      else media.pause();
+    play.addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(e => { if (e.name !== "AbortError") error(); });
+      else audio.pause();
     });
-    media.addEventListener("play", updateSound);
-    media.addEventListener("pause", updateSound);
-    window.addEventListener("pagehide", () => media.pause());
-    if (wave) {
-      media.addEventListener("timeupdate", () => {
-        if (media.duration) wave.style.setProperty("--progress", (media.ended ? 0 : media.currentTime / media.duration * 100) + "%");
-      });
+    range.addEventListener("input", () => {
+      const next = Number(range.value);
+      if (audio.readyState) audio.currentTime = next;
+      else {
+        if (pending === null) audio.load();
+        pending = next;
+      }
+      sync();
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      if (pending !== null) { audio.currentTime = pending; pending = null; }
+      sync();
+    });
+    for (const event of ["playing","timeupdate","pause","ended","seeked"]) audio.addEventListener(event,sync);
+    audio.addEventListener("error",error);
+    $(".transcript").addEventListener("click", () => $("#transcript").showModal());
+    sync();
+  }
+  const gallery = $("#gallery");
+  if (gallery) {
+    const reel = $(".reel"), cards = $$(".card"), slides = $$("article",gallery);
+    let current = 0;
+    function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+    const prev = $(".peek .heading .prev"), next = $(".peek .heading .next");
+    function bounds() {
+      prev.disabled = reel.scrollLeft < 3;
+      next.disabled = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 3;
     }
+    prev.onclick = () => reel.scrollBy({left:-step()});
+    next.onclick = () => reel.scrollBy({left:step()});
+    reel.addEventListener("scroll", bounds,{passive:true});
+    new ResizeObserver(bounds).observe(reel);
+    bounds();
+    function zoom(btn, on) {
+      btn.setAttribute("aria-pressed",String(on));
+      btn.setAttribute("aria-label",on ? "Zmenšit snímek" : "Zvětšit snímek");
+      btn.parentNode.classList.toggle("large",on);
+      if (!on) {btn.parentNode.scrollLeft = 0;btn.parentNode.scrollTop = 0;}
+    }
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      for (const btn of $$(".zoom",gallery)) zoom(btn,false);
+      slides.forEach((el,j) => { el.hidden = current !== j; });
+      $(".shelf span",gallery).textContent = "0" + (current+1) + " / 0" + slides.length;
+      gallery.setAttribute("aria-label",$("h2",slides[current]).textContent);
+      gallery.scrollTop = 0;
+    }
+    cards.forEach((card,i) => card.addEventListener("click", () => {
+      show(i);
+      gallery.showModal();
+    }));
+    $$(".zoom",gallery).forEach(btn => btn.addEventListener("click", e => {
+      const box = btn.getBoundingClientRect();
+      const x = e.detail ? (e.clientX - box.left) / box.width : 0.5;
+      const y = e.detail ? (e.clientY - box.top) / box.height : 0.5;
+      const turnOn = btn.getAttribute("aria-pressed") !== "true";
+      zoom(btn, turnOn);
+      if (turnOn) {
+        const frame = btn.parentNode;
+        frame.scrollLeft = x * frame.scrollWidth - frame.clientWidth / 2;
+        frame.scrollTop = y * frame.scrollHeight - frame.clientHeight / 2;
+      }
+    }));
+    $(".prev",gallery).onclick = () => show(current-1);
+    $(".next",gallery).onclick = () => show(current+1);
+    gallery.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        if ($(".large",gallery)) return;
+        e.preventDefault();
+        show(current + (e.key === "ArrowRight" ? 1 : -1));
+        if (document.activeElement.closest("[hidden]")) $(".next",gallery).focus();
+      }
+    });
+  }
+  const trial = $(".trial");
+  if (trial) trial.addEventListener("change", e => {
+    const hint = $("#hint");
+    hint.textContent = [
+      "Podívejte se na druhý úryvek. I za karantény platí podmínka, která musí být splněna před odpojením.",
+      "Přesně tak. Hlas hlásí problém. V záznamech teď hledejte žádost o pomoc a odpověď na ni.",
+      "Kdo o vodě rozhodl? Ani v jednom úryvku jméno nenajdete. Zatím neznáme ani důvod výpadku."
+    ][e.target.value];
+    hint.classList.toggle("good",e.target.value === "1");
   });
 })();

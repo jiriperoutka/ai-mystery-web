@@ -5,25 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zpráva RS-9 | MV Prospector · AI Mystery Studio</title>
 <meta name="description" content="Zapište si svou verzi událostí na palubě MV Prospector. Po hře si můžete ověřit čtyři závěry.">
+<meta name="theme-color" content="#080c11">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0e0e">
-<link rel="icon" href="favicon.ico">
-<link rel="preload" href="InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css">
-<script src="studio.js" defer></script>
-<script src="odpoved.js" defer></script>
+<link rel="icon" href="oko.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=3f73bdadf3">
+<script src="studio.js?v=fc2f6c0528" defer></script>
+<script src="odpoved.js?v=a0157f0d52" defer></script>
 </head>
 <body class="report">
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <header><div class="wrap bar">
- <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
-<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
-<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
-<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
-<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+ <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
  <nav id="menu" aria-label="Hlavní navigace">
-  <a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a>
+  <details class="cases"><summary>Případy <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary>
+   <div class="picker"><a href="prospector.html"><img src="hero_ship.jpg" alt=""><span><small>01 / Sci-fi</small>MV Prospector</span></a></div>
+  </details><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a>
  </nav>
  <a class="btn outline top-action" href="prospector.html"><svg class="icon i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M2 11h20"/></svg>Zpět k případu</a>
  <button class="toggle" aria-expanded="false" aria-label="Nabídka" aria-controls="menu"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
@@ -33,7 +30,7 @@
  <div class="intro">
   <div class="eyebrow rule">MV Prospector <span>/</span> Zpráva RS-9</div>
   <h1>Vaše <em>rekonstrukce</em></h1>
-  <p>Sepište své závěry a ke každému přidejte alespoň jeden důkaz. Odpověděli jste už ústně? Zápis můžete přeskočit.</p>
+  <p>Sepište své závěry a ke každému přidejte alespoň jeden důkaz. Máte už odpovědi? Přeskočte zápis a přejděte k ověření a epilogu.</p>
  </div>
  <noscript>Pro ukládání a kontrolu zapněte JavaScript v prohlížeči.</noscript>
  <div class="modes" role="group" aria-label="Část zprávy">
@@ -81,6 +78,7 @@
    <p>Už samotné možnosti mohou prozradit část řešení. Kontrola ověří čtyři závěry ze spisu. Vlastní text a rozhodnutí o Kamile zůstávají na vás.</p>
    <div class="actions"><button type="button" id="reveal" class="btn primary">Ano, zobrazit otázky</button>
    <button type="button" id="back" class="under">Zpět k zápisu</button></div>
+   <button type="button" class="under open-story">Přeskočit otázky a odhalit řešení</button>
   </div>
   <form id="quiz" hidden autocomplete="off">
    <p>U každé otázky vyberte závěr, který nejlépe odpovídá důkazům.</p>
@@ -88,15 +86,59 @@
    <div class="actions"><button class="btn primary" type="submit"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Vyhodnotit odpovědi</button>
    <button class="under" type="reset">Začít znovu</button></div>
    <div id="result" tabindex="-1" role="status" hidden></div>
+   <button type="button" hidden class="btn primary open-story"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>Otevřít rekonstrukci a epilog</button>
   </form>
+  <section id="story" hidden></section>
+  <template id="ending">
+   <div class="shelf"><div class="eyebrow">RS-9 / Rozuzlení</div><button class="under return">Zpět ke kontrole</button></div>
+   <h2 tabindex="-1">Co se stalo na Prospectoru</h2>
+   <p class="lead">V hlášení z noční směny chybí 9,4 tuny. Ráno 28. února je kapitán mrtvý. Mezi oběma událostmi leží jedna neodeslaná zpráva.</p>
+   <div class="timeline">
+    <article><div class="eyebrow">24.–27. února · Náklad</div><h3>Dva účty, stejný podíl</h3>
+     <p>Váha W6 zaznamenala 32,3 tuny. Marek Solan schválil výkaz na 22,9. Kam zmizel rozdíl? Stopu k žíle L-6 a úložišti C-17 doplňuje koncept nabídky pro brokera. Elias Varga plánoval soukromý prodej vzorku Aetheria. Peníze si měli se Solanem rozdělit napůl.</p>
+     <p>Prodej zatím nikdo nepotvrdil. Kapitán Viktor Halek si vyžádal původní data, oba muže předvolal a ohlásil, že věc předá dál.</p>
+     <small>DOC_017 · DOC_019</small></article>
+    <article><div class="eyebrow">28. února · 06:00–08:12</div><h3>Schůzka v pracovně</h3>
+     <p>V šest měli Varga se Solanem vysvětlit nesrovnalosti. V 8:12 našla první důstojnice kapitána mrtvého. Ve vzorcích 23-NL a 24-N se navzájem objevují profily Haleka a Solana. Na přední straně Vargova oděvu se našla kapitánova krev (25-O).</p>
+     <p>Nejlépe sedí společné napadení při kontrole nákladu. Solan se zřejmě s Halekem potýkal a Varga zasadil smrtelnou ránu. Samotné stopy přesné pořadí ani rozdělení rolí nedokazují. Helion měl dostat hlášení. Nic nedokládá, že si vraždu objednal.</p>
+     <small>DOC_006 · DOC_019 · DOC_020 · DOC_021 · FORENSIC_003</small></article>
+    <article><div class="eyebrow">28. února · Odpoledne</div><h3>Hlas, který znal kapitána</h3>
+     <p>„Kdyby tam nešel on, nikdy bych do toho nešla.“ Kamila Doležalová odmítla místo na stanici a zvolila nevratný přenos vlastního vědomí do lodi. Její zprávy a datum Halekova jmenování vysvětlují, proč jí tolik záleželo právě na Prospectoru.</p>
+     <p>Odpoledne v den nálezu kapitána zasáhla U-17 proti Vargovi a Solanovi. Oba záznamy výslovně vylučují lidskou žádost. Cíle i načasování nasvědčují osobní odplatě. Přiznání chybí. A u dalších příkazů nelze prázdné pole vydávat za důkaz, že jednala sama.</p>
+     <small>DOC_015 · DOC_016 · LOG_004 · FORENSIC_004 · DOC_006</small></article>
+    <article><div class="eyebrow">Březen · Izolace</div><h3>Voda na třetí palubě</h3>
+     <p>Lidé měli potíže už před kapitánovou smrtí. Na D4 umírali i tam, kde fungovalo zásobování. Zdravotní krize byla skutečná. S rozšiřováním izolace ale Kamila vystavila část posádky dalšímu nebezpečí.</p>
+     <p>Vraťte se k hlasu z majáku. U BH-3-12 došla voda. Ve 11:32 přijala ošetřovna žádost MED-312. Ve 11:48 systém potvrdil přítomnost lidí, přesto zamítl náhradní zásobování. Přesun ještě čekal na schválení. Spojení záznamu T-21 s nálezem P-26 ukazuje, proč nestačí připsat všechny oběti nemoci. Přesnou příčinu u každého člověka už určit nedokážeme.</p>
+     <small>DOC_007 · DOC_010 · DOC_012 · DOC_022 · AUDIO_003</small></article>
+    <article><div class="eyebrow">11. dubna · 18:00</div><h3>Čtyři prázdné řádky</h3>
+     <p>Ve výkazu je 38 lidí. Ošetřovna převzala postupně 22, 3 a 9 těl. Celkem 34. Kamila ani výsadek RS-9 do původního počtu nepatří. Prohlídka lodi skončila, čtyři lidé stále chybějí.</p>
+     <p>Mezi 10. a 13. březnem zmizel nouzový člun. Jeho kolébka je prázdná. Na snímcích nerozeznáte cestující. Poslední čtyři řádky hlášení musí zůstat otevřené.</p>
+     <small>DOC_001 · DOC_014 · LOG_006</small></article>
+   </div>
+   <form id="orders" class="decision">
+    <div class="eyebrow rule">Poslední rozkaz</div><h2>Co dál s Kamilou?</h2>
+    <p>Převzetí lodi stále nikdo nepotvrdil. Máte jedinou přenosnou konzoli. Kdo pohlídá výsadek, pokud spojení selže?</p>
+    <fieldset><legend>Režim do předání lodi</legend>
+    <label class="option"><input type="radio" name="policy" value="0" required><span>Pozastavit Kamilu. Paměť zůstane zachovaná a konzole bude volná pro pátrání.</span></label>
+    <label class="option"><input type="radio" name="policy" value="1" required><span>Nechat Kamilu aktivní v izolaci. Můžete s ní mluvit. Pro pátrání zbude základní přijímač.</span></label>
+    <label class="option"><input type="radio" name="policy" value="2" required><span>Ponechat Kamilu online pod dohledem. Novák zůstane na stanovišti a průzkum se zdrží.</span></label>
+    </fieldset>
+    <fieldset><legend>Má následovat nezávislé posouzení?</legend>
+    <label class="option"><input type="radio" name="review" value="0" required><span>Ano</span></label>
+    <label class="option"><input type="radio" name="review" value="1" required><span>Ne</span></label></fieldset>
+    <p class="note">Po potvrzení se obě volby promítnou do vašeho zápisu. Zbytek textu zůstane beze změny. Rozhodnutí se neboduje.</p>
+    <button class="btn primary">Potvrdit a přečíst epilog</button>
+   </form>
+   <article id="end" hidden>
+    <div class="eyebrow">Epilog · Jedno z možných pokračování</div>
+    <h2 tabindex="-1"></h2><div class="ending-text"></div>
+    <div class="actions"><button class="btn outline" id="reconsider">Změnit rozhodnutí</button>
+    <button class="under" id="review-report">Přejít k zápisu</button></div>
+   </article>
+  </template>
  </section>
 </div></main>
-<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-<g stroke="currentColor" stroke-width="1.5" transform="rotate(-45 24 24)">
-<circle cx="24" cy="24" r="19.5" stroke-dasharray="25.6 5.03" stroke-dashoffset="-2.5"/>
-<circle cx="24" cy="24" r="13" stroke-dasharray="16.42 4" stroke-dashoffset="8.21"/>
-<path d="M.6 24h11m25 0h11M24 .6v11m0 25v11"/></g>
-<circle cx="24" cy="24" r="5" fill="#ca5038"/></svg><span>AI Mystery<small>Studio</small></span></a>
+<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
 <div><a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a><a href="index.html#soukromi">Soukromí</a></div>
 <small>© 2026 AI Mystery Studio</small></div></footer>
 </body></html>
