@@ -38,22 +38,23 @@
   const audio = $("#clip");
   if (audio) {
     const player = $(".radio"), play = $(".listen"), range = $(".wave input"), caption = $(".captions");
-    const lines = [[0,"Mayday! Mayday!"], [1.76,"Tady Prospector, voláme o pomoc."],
-      [3.93,"[Výpadek]"],[4.45,"Ta izolace… Tohle je proti předpisům!"],
-      [7.23,"Na třetí palubě už nemají vodu!"],[9.25,"[Šum]"],[9.78,"Slyší nás někdo?"]];
+    const lines = [[0,"Mayday! Mayday!"],[1.82,"Tady Prospector."],[2.92,"Voláme o pomoc!"],
+      [4.15,"[Výpadek]"],[5.13,"Ta izolace…"],[6.58,"Tohle je proti předpisům!"],
+      [8.36,"[Šum]"],[8.78,"Na třetí palubě už nemají vodu!"],[11.16,"[Šum]"],
+      [12,"Slyší nás někdo?"],[13.46,"[Konec spojení]"]];
     const format = t => "0:" + String(t).padStart(2,"0");
     let pending = null;
     function sync() {
-      const duration = audio.duration || 11.92;
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 14;
       const time = pending ?? (audio.ended ? 0 : audio.currentTime);
       const active = !audio.paused && !audio.ended;
       player.classList.toggle("playing",active);
       play.setAttribute("aria-label",(active ? "Pozastavit" : "Přehrát") + " ukázku tísňového volání");
       range.max = duration;
       range.value = time;
-      range.setAttribute("aria-valuetext",Math.round(time) + " z 12 sekund");
+      range.setAttribute("aria-valuetext",Math.round(time) + " z 14 sekund");
       range.parentNode.style.setProperty("--progress",100 * time / duration + "%");
-      $("time",player).textContent = format(Math.ceil(duration - time));
+      $("time",player).textContent = format(Math.min(14,Math.ceil(duration - time)));
       caption.hidden = !active;
       if (active) $("span",caption).textContent = lines.filter(([start]) => start <= time).pop()[1];
     }

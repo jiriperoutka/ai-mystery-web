@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K.STORE | MV Prospector · AI Mystery Studio</title>
+<meta name="description" content="Osobní záznamy ze servisní zálohy. K otevření je potřeba osobní klíč.">
+<meta name="theme-color" content="#080c11">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="oko.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=89a38c5e57">
+<script src="studio.js?v=d8b26a603b" defer></script>
+<link rel="stylesheet" href="paluba.css?v=e5178999d2"><script src="paluba.js?v=93a83fa039" defer></script>
+</head>
+<body class="diary">
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header><div class="wrap bar">
+ <a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
+ <nav id="menu" aria-label="Hlavní navigace">
+  <details class="cases"><summary>Případy <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary>
+   <div class="picker"><a href="prospector.html"><img src="hero_ship.jpg" alt=""><span><small>01 / Sci-fi</small>MV Prospector</span></a></div>
+  </details><a href="archiv.html">Palubní archiv</a><a href="prirucka.html">Příručka</a>
+ </nav>
+ <a class="btn outline top-action" href="prospector.html"><svg class="icon i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M2 11h20"/></svg>Zpět k případu</a>
+ <button class="toggle" aria-expanded="false" aria-label="Nabídka" aria-controls="menu"><svg class="icon i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+</div></header>
+<main id="obsah">
+<div class="wrap onboard">
+ <div class="paper-intro">
+  <div class="eyebrow rule">ENCRYPTED_001 <span>/</span> U-17</div>
+  <h1>Soukromý oddíl <em>K.STORE</em></h1>
+  <p>Servisní záloha BH-8-09 · Osobní záznamy</p>
+ </div>
+ <section class="vault">
+  <div class="shelf"><div class="eyebrow" id="lock-state"><svg class="icon i-lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Uzamčeno</div>
+  <button class="under" id="lock" hidden>Znovu zamknout</button></div>
+  <form id="unlock" autocomplete="off">
+   <label for="key">„Komu jsem chtěla být nablízku?“</label>
+   <p class="note" id="syntax">Zadejte křestní jméno v prvním pádě. Na velikosti písmen nezáleží.</p>
+   <div class="key-row"><input id="key" type="password" maxlength="64" required aria-describedby="syntax" placeholder="Osobní klíč" autocomplete="off" spellcheck="false">
+   <button class="btn primary" type="submit">Odemknout</button></div>
+   <p class="note">Klíč se ověřuje pouze v tomto zařízení. Po zavření stránky se oddíl znovu zamkne.</p>
+  </form>
+  <div id="key-status" role="status"></div>
+  <div id="journal" tabindex="-1" hidden></div>
+  <noscript>Pro otevření zapněte JavaScript nebo použijte Soukromy_oddil.pdf ze stažené hry.</noscript>
+ </section>
+ <div class="shelf"><a class="under" href="archiv.html">Palubní archiv</a><a class="under" href="prospector.html">Zpět k případu</a></div>
+</div>
+<script type="application/json" id="sealed">{"iterations":210000,"salt":"Wy/Pr/EUKa7MQQUkWGnUnQ==","iv":"62NxJyxkE+/f45rR","data":"O6ywr1tkF74rYGgAZnoZUDf/r+OPYzyrrIGuyY2oSKCoJBPQOr+7bJLrHi/uHttsh5a21aK9xfNwbg0emfqJFuUOwzFC4PNerj64pFmzv+GJ2+Zh60m1M/wS3Z6nx8/Z7bBHKZ/j4bmaZ8gmLmZa/LWje1A3hI6OgSvus2cVHSMhPeQMBEXX8c7sh0nmlaDSaLMkgvyqzEdRQ21uiOL2d3aaAPce1d2LMXN5QEeIyspLeawanDloWVvE24sKRJuIaq51+ytK2K5mUBTEuFiPCMwWIwXJd6eePde7swtUORLAWBqLnqqQJ//jBeK1UynomeN91tpsG3P2i12DRPpIgTfuzP8hlC9877uiLYsfHOZ9UUnyM7s8DJuPg/QUJXvGH91XpO2SN1AmgY5BrzOhE8gBCYyAsJhQoHZvJTttvoYv6jpKd3L2o1CoSQD0Anah2x6/xHGE1lSCj6aeDYCGEMubuoYV+eMJRRMYJ6qnthuhaH2KMIixvned3Z2IqLHiYCX3LXsOtHYnvKIsaOWLVNPsAqNDorr6pK3dEyRMWBsoKZF8OqEncqM+XOrF8akBLktzAu//RIfRNI9CxkrmjuniRgghb2Pe3beu7uUNOfrsekG/UmFzpzy66Ug5RkKM/pMJyIN4FBl2DiQMN5HgzAGnYxuBp/MpgMXqseG5fg7ZHjrWAiA9PkvcUMSytsdn5fKyC7g5OUHzapwC3tvPoA2UkzQCidNt4gxRQofRw6qim403Cs7qcy7xdiUoEzUomVGB9Q0d2UnUaUHLKY3sEERGyl4QjFK9VK0cPRBuT88OcbgaDQaZ1GhFlITwM9lQoDQPJ+Lcj8fVft/eC0ww7nMM75wjPBm6hbGKQxV3YR191QOF+2tn0sNzaYCOraJP4miXDM5Gm08/pAImOv5BxtcnTnHRfWk0Y/AF6FQdy3QjzIv7XAJCOPxqxtihZSJ49GswAr1EjoSGAkgHXP9RRxDWpIvNWdjPqm65yLwJJ1hM06yjjf3iYCaJY41ukRKnwkYVdoEOjVQyNqH5HBrgaTJhDrjY1atLTjsXM0qOFd56WpAFDTsSUEug6UB3Fok2wH3LlUEe8Gt4JhpeUyFDcWwdLX/VlTzaHO0kIYki3ke9aZYfyAtWE1bDPOaAAaheANwjNg/70r07yHosoa70/0snnA6exEaNPFl3XvSNVAcWjXwvw+reyi6CGCHF16wO+1F6y6DfHJV6x4c21jS82r96mCJ2dtRfwwc4Lua/+9it6UVz6zx6GWSiyBxuL1X/60QQVI4evZ+6liC0r+rj99sueu3ywdzTtSVH4qDcUQZl4KhWWb27F1+qLK2fxqtCf9A/VJnF5kpgLudGLTtMjc2jPCGtxXhb3DO8GWY/OAfet/O9QTYjqOLvfUDNu71yuRl1HKSbdVj75cAb1JJ8hyB2TzgM+COlrVCraT8bqSslvXd6phXK4NUtUTjr8h3zSR08z9yEDOgz0zVHazAx9Zk4vWy9GqdTicyLRZanTomKexZwooNcMWRKsPOwCtgr2sdARObMtbzosejBoxUyP7B3JBZ5PzVuLvm39IeZnMJPmUIRfrCaj1QtNOvJ+TgU45nHaDcpGcTNRFY5KXZvaX1aF13BsSSznYZLglW4eHe5jvgZ1W9wvzr5eB9F34uanWww6CDaizoX6hEldga+zJ/asWOCiyH+pQ+R+sjuT0D7pamua1aa4a2FpXmOBjF4LT5IgjmwCCQUyenAk0gdpyV8EYvbs8cVOTpgqFRqmVUlr4Jq"}</script></main>
+<footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
+<div><a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a><a href="index.html#soukromi">Soukromí</a></div>
+<small>© 2026 AI Mystery Studio</small></div></footer>
+</body></html>

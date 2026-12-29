@@ -1,15 +1,9 @@
-MV Prospector  /  Tísňové volání
-Česká dramatizace určená pro web AI Mystery Studio.
+MV Prospector / Tísňové volání
+Česká dramatizace pro AI Mystery Studio · 14 sekund
 
-Hlas Kasandra (cs_CZ-kasandra-medium)
-Ondřej Šimek
-https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz
-https://huggingface.co/rhasspy/piper-voices/tree/main/cs/cs_CZ/kasandra/medium
+Fiktivní hlas spojařky vznikl pomocí služby Sound od OpenAI.
+Český scénář, střih, přízvuk, dynamika a simulace rádiového spojení byly
+upraveny pro tento příběh. Nahrávka slouží jako zvuková upoutávka.
 
-Uvedená licence hlasových dat
-Creative Commons Attribution 4.0 International (CC BY 4.0)
-https://creativecommons.org/licenses/by/4.0/
-
-Text pro hru byl namluven synteticky pomocí Piperu. Jednotlivé repliky
-jsou sestříhané, s upraveným tempem, dozvukem a efekty rádiového spojení.
-Autor hlasu se nepodílel na scénáři ani na výsledné zvukové úpravě.
+Při vyšetřování vycházejte ze záznamu AUDIO_003 v hlavním spisu.
+Obsahuje přepis všech dochovaných úseků, včetně dalších hlasů.
