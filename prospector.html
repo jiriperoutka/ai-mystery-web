@@ -46,6 +46,8 @@
 @keyframes switch-led{0%,13%,43%,58%,100%{opacity:.07}15%,38%,60%,64%{opacity:.84}68%{opacity:.1}}
 @media(prefers-reduced-motion:reduce),print{.bridge-fx,.motion-key{display:none}}
 </style>
+<link rel="stylesheet" href="kamila.css?v=c3d1af070a">
+<script src="kamila.js?v=a5bfbab475" defer></script>
 </head>
 <body class="detail">
 <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -62,7 +64,12 @@
 <main id="obsah">
 <section class="hero">
  <label class="motion-key" title="Pozastavit nebo spustit animaci můstku"><input type="checkbox" aria-label="Pozastavit animaci můstku"><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></label>
- <div class="scene"><div class="bridge"><img class="keyart" src="mustek.webp" width="1903" height="826" fetchpriority="high" alt="Prázdné křeslo kapitána na můstku Prospectoru">
+ <div class="scene">
+  <div class="projection" aria-hidden="true" hidden>
+   <canvas class="optics"></canvas><canvas class="receptor"></canvas>
+   <img alt="" hidden src="kamila.webp?v=67dc36b6f2" decoding="async">
+  </div>
+  <div class="bridge"><img class="keyart" src="mustek.webp" width="1903" height="826" fetchpriority="high" alt="Prázdné křeslo kapitána na můstku Prospectoru">
 <svg class="bridge-fx" viewBox="0 0 1903 826" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <radialGradient id="red-haze"><stop stop-color="#ff3617" stop-opacity=".78"/><stop offset=".28" stop-color="#f6280a" stop-opacity=".43"/><stop offset=".67" stop-color="#ee1807" stop-opacity=".13"/><stop offset="1" stop-color="#f60e00" stop-opacity="0"/></radialGradient>

@@ -1,0 +1,23 @@
+/* Projection coordinates track the console and leave the narrative controls unobstructed. */
+.scene .projection {
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+  aspect-ratio:1;
+  width:min(76cqh,39cqw);
+  transform:translate(-50%,-84%);
+  left:calc(65% - max(100cqw,230.39cqh)*.035);
+  top:calc(48% + max(100cqh,43.4cqw)*.159);
+}
+.projection canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+@media(min-width:781px) and (max-width:1220px) {
+  .detail .scene .projection{left:min(78%,calc(35% + max(100cqw,230.39cqh)*.265))}
+}
+@media(min-width:781px) and (max-width:950px){
+ .detail .scene .projection{left:76%;width:min(71cqh,44cqw)}
+}
+@media(max-width:780px){
+ .detail .scene .bridge{--x:70%;--y:48%}
+ .detail .scene .projection{left:calc(70% - 19.6cqh);top:66%;width:min(78cqh,70cqw)}
+}
+@media(prefers-reduced-motion:reduce),print{.projection{display:none}}
