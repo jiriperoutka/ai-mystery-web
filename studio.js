@@ -164,3 +164,55 @@
     hint.classList.toggle("good",e.target.value === "1");
   });
 })();
+
+// One user-initiated track at a time. Keep the native players when scripting is off.
+(() => {
+  const tracks = [...document.querySelectorAll(".recording")];
+  const clock = seconds => Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  for (const row of tracks) {
+    const media = row.querySelector("audio"), button = row.querySelector(".start-track");
+    const range = row.querySelector("input"), text = row.querySelector("time");
+    const error = row.querySelector(".sound-error");
+    const title = row.querySelector("h2").textContent;
+    const total = text.textContent;
+    let seek = null;
+    function sync() {
+      const playing = !media.paused && !media.ended;
+      const time = seek ?? (media.ended ? 0 : media.currentTime);
+      const duration = +range.max;
+      range.value = time;
+      range.setAttribute("aria-valuetext",clock(Math.floor(time))+" z "+total);
+      row.style.setProperty("--played", (100*time/duration)+"%");
+      row.classList.toggle("playing",playing);
+      text.textContent = time ? clock(Math.max(0, Math.round(duration-time))) : total;
+      button.setAttribute("aria-label", (playing ? "Pozastavit" : "Přehrát") + " · " + title);
+    }
+    function pauseOthers() {
+      for (const r of tracks) if (r!==row) r.querySelector("audio").pause();
+    }
+    button.addEventListener("click", () => {
+      if (!media.paused) { media.pause(); sync(); return; }
+      pauseOthers();
+      error.hidden = true;
+      if (media.error) media.load();
+      media.play().catch(e => {if(e.name!=="AbortError") error.hidden=false;});
+    });
+    range.addEventListener("input", () => {
+      if (media.readyState) { media.currentTime = +range.value; return; }
+      if (seek===null) media.load();
+      seek=+range.value;
+      sync();
+    });
+    media.addEventListener("loadedmetadata", () => {
+      if (Number.isFinite(media.duration)) range.max=media.duration;
+      if (seek!==null) {media.currentTime=seek;seek=null;}
+      sync();
+    });
+    media.addEventListener("play",pauseOthers);
+    media.addEventListener("error",()=>{error.hidden=false;seek=null;sync()});
+    for(const e of ["play","pause","timeupdate","ended","seeked"]) media.addEventListener(e,sync);
+    media.controls=false;
+    row.querySelector(".transport").hidden=false;
+    sync();
+  }
+})();

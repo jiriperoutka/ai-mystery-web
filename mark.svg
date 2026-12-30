@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 38" fill="#ff985c"><path d="M1 31h7V18H1zm11 0h7V10h-7zm11 0h7V3h-7z"/><path fill="#f3f5f5" d="M34 31h7V14h-7z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="t">
+  <title id="t">RS-9 · Záchranný výsadek</title>
+  <path fill="#BCE9DD" d="M8 70 C-3 40 18 9 49 8 C57 8 63 9 69 12 L66 20 C61 18 55 17 49 17 C27 17 10 39 15 60 Z"/>
+  <path fill="#BCE9DD" d="M32 89 L39 82 C61 89 83 73 83 50 C83 45 82 41 80 36 L89 33 C103 69 68 104 32 89 Z"/>
+  <path fill="#BCE9DD" d="M2 88 L65 32 L52 72 L44 56 Z"/>
+  <path fill="#BCE9DD" d="M9 93 L41 63 L43 72 Z"/>
+  <path fill="#FFA574" d="M81 1 C83 15 85 18 99 20 C85 22 83 25 81 39 C79 25 77 22 63 20 C77 18 79 15 81 1 Z"/>
+</svg>

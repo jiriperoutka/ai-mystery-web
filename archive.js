@@ -136,6 +136,9 @@ function table(rows){
 }
 function paper(r){
  const body=el('div','paper '+r.type);
+ body.dataset.file=r.id;
+ if(['DOC_003','DOC_008'].includes(r.id))body.classList.add('entries');
+ if(['DOC_002','NOTE_002'].includes(r.id))body.classList.add('journal');
  if(r.type==='log'){body.append(el('pre','',r.text));return body}
  for(const s of r.text.trim().split(/\n\s*\n/)){
   if(s.startsWith('|')){
@@ -147,6 +150,8 @@ function paper(r){
   if(more.length&&(/^\d\d\. \d\d\./.test(lead)||lead.startsWith('OD:')||/^[A-ZÁÉĚÍČŠŽŘŤŮÚÝĎ ]+:$/.test(lead))){
     p.append(el('strong','',lead),'\n',more.join('\n'))
   }else p.textContent=s;
+  if(lead.startsWith('OD:'))p.classList.add('dispatch',lead.startsWith('OD: MALÝ')?'incoming':'outgoing');
+  if(more.length&&/^\d\d\. \d\d\./.test(lead))p.classList.add('entry');
   body.append(p)
  }
  return body
