@@ -38,25 +38,22 @@
   const audio = $("#clip");
   if (audio) {
     const player = $(".radio"), play = $(".listen"), range = $(".wave input"), caption = $(".captions");
-    const lines = [[0,"Mayday! Mayday!"],[1.82,"Tady Prospector."],[2.92,"Voláme o pomoc!"],
-      [4.15,"[Výpadek]"],[5.13,"Ta izolace…"],[6.58,"Tohle je proti předpisům!"],
-      [8.36,"[Šum]"],[8.78,"Na třetí palubě už nemají vodu!"],[11.16,"[Šum]"],
-      [12,"Slyší nás někdo?"],[13.46,"[Konec spojení]"]];
-    const format = t => "0:" + String(t).padStart(2,"0");
+    const lines = [[0, "…"], [0.2, "Mayday! Mayday!"], [1.745, ""], [1.82, "Tady Prospector. Voláme o pomoc!"], [3.99, ""], [4.98, "Ta izolace…"], [6.17, ""], [6.36, "Tohle je proti předpisům!"], [8.375, ""], [8.86, "Na třetí palubě už nemají vodu!"], [11.28, ""], [11.91, "Slyší nás někdo?"], [13.595, ""], [14.4, "[kovové rány v trupu lodi]"], [17.23, ""], [18.3, "Kamilo, otevři BH-3-07."], [22.36, ""], [22.72, "Slyšíš mě?"], [24.0, ""], [24.19, "Nejsme nakažení tak, jak říkáš."], [27.22, ""], [27.57, "Otevři—"], [28.79, ""], [30.51, "Nechoďte do uzavřených sekcí."], [33.86, ""], [34.14, "Opakuji všem, kdo tohle ještě…"], [37.89, ""], [39.42, "Signál padá."], [41.01, ""], [41.355, "Jestli nás někdo slyší, loď není—"], [44.88, ""], [45.095, "[praskání a šum]"], [48.836, ""], [51.64, "[šeptem] Maják nechte běžet."], [55.43, ""], [55.76, "Ať ví, že jsme…"], [58.39, ""]];
+    const format = t => Math.floor(t/60) + ":" + String(t%60).padStart(2,"0");
     let pending = null;
     function sync() {
-      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 14;
+      const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 60;
       const time = pending ?? (audio.ended ? 0 : audio.currentTime);
       const active = !audio.paused && !audio.ended;
       player.classList.toggle("playing",active);
-      play.setAttribute("aria-label",(active ? "Pozastavit" : "Přehrát") + " ukázku tísňového volání");
+      play.setAttribute("aria-label",(active ? "Pozastavit" : "Přehrát") + " tísňové volání");
       range.max = duration;
       range.value = time;
-      range.setAttribute("aria-valuetext",Math.round(time) + " z 14 sekund");
+      range.setAttribute("aria-valuetext",Math.round(time) + " z 60 sekund");
       range.parentNode.style.setProperty("--progress",100 * time / duration + "%");
-      $("time",player).textContent = format(Math.min(14,Math.ceil(duration - time)));
+      $("time",player).textContent = format(Math.max(0,Math.ceil(60 - time)));
       caption.hidden = !active;
-      if (active) $("span",caption).textContent = lines.filter(([start]) => start <= time).pop()[1];
+      if (active) {const line=lines.filter(([start])=>start<=time).pop()[1]; $("span",caption).textContent=line;caption.hidden=!line;}
     }
     function error() {
       caption.hidden = false;
@@ -84,6 +81,22 @@
     $(".transcript").addEventListener("click", () => $("#transcript").showModal());
     sync();
   }
+  const cinema = $('#cinema');
+  if (cinema) {
+    document.addEventListener('click', event => {
+      if (!event.target.closest('[data-film]')) return;
+      audio?.pause();
+      const clip = $('template',cinema).content.querySelector('video').cloneNode(true);
+      $('.film-status',cinema).before(clip);
+      cinema.showModal();
+      clip.play().catch(()=>{ /* Native controls remain available. */ });
+    });
+    cinema.addEventListener('close',()=>{
+      const clip=$('video',cinema);
+      if(clip){clip.pause();clip.removeAttribute('src');clip.load();clip.remove()}
+    });
+    window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close()});
+  }
   const gallery = $("#gallery");
   if (gallery) {
     const reel = $(".reel"), cards = $$(".card"), slides = $$("article",gallery);
@@ -110,7 +123,7 @@
       for (const btn of $$(".zoom",gallery)) zoom(btn,false);
       slides.forEach((el,j) => { el.hidden = current !== j; });
       $(".shelf span",gallery).textContent = "0" + (current+1) + " / 0" + slides.length;
-      gallery.setAttribute("aria-label",$("h2",slides[current]).textContent);
+      gallery.setAttribute("aria-label",($("h2",slides[current]) || $(".eyebrow",slides[current])).textContent);
       gallery.scrollTop = 0;
     }
     cards.forEach((card,i) => card.addEventListener("click", () => {

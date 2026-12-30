@@ -5,7 +5,7 @@
   const key = "ai-mystery.prospector.rs9.semihigh.v2";
   const controls = Array.from(draft.querySelectorAll("textarea, input"));
   const status = get("save-status");
-  const empty = "Zápis zůstane jen v tomto prohlížeči.";
+  const empty = "Zápis se ukládá v tomto prohlížeči.";
   const fallback = "Ukládání v prohlížeči není dostupné. Zápis si stáhněte.";
   const tabs = Array.from(document.querySelectorAll("[data-mode]"));
 
@@ -58,9 +58,18 @@
     if (status.textContent === empty) status.textContent = "Zápis byl smazán.";
   });
 
-  get("export").addEventListener("click", () => {
+  function reportText(brief = false) {
     const data = readDraft();
     const lines = ["MV PROSPECTOR   /   ZPRÁVA RS-9", "Česká edice Semi-High", ""];
+    if (brief) {
+      const labels = {q1:"Kapitán", q2:"Posádka", q3:"Kamila", q4:"Počet osob",
+        nezname:"Domněnka", rezim:"Režim Kamily", cena:"Důsledky", tym:"Bezpečí výsadku",
+        posouzeni:"Nezávislé posouzení", proc:"Zdůvodnění"};
+      for (const [name,value] of Object.entries(data)) {
+        if (value.trim()) lines.push((labels[name] || "Důkaz " + name.slice(1)) + " · " + value.trim());
+      }
+      return lines.join("\n");
+    }
     for (const block of draft.querySelectorAll(".question")) {
       const field = block.querySelector("textarea");
       const number = block.querySelector("label .eyebrow").textContent;
@@ -79,7 +88,10 @@
       const name = group ? field.querySelector("input").name : field.name;
       lines.push(question.textContent, data[name] || "—", "");
     }
-    const url = URL.createObjectURL(new Blob(["\ufeff", lines.join("\r\n")], {type:"text/plain;charset=utf-8"}));
+    return lines.join("\r\n");
+  }
+  get("export").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob(["\ufeff", reportText()], {type:"text/plain;charset=utf-8"}));
     const a = document.createElement("a");
     a.href = url;
     a.download = "MV_Prospector_zprava_RS-9.txt";
@@ -148,6 +160,70 @@
   ];
   const quiz = get("quiz");
   const result = get("result");
+  const share = get("share-dialog"), preview = get("mail-preview");
+  const includeDraft = get("include-draft"), includeScore = get("include-score");
+  const compose = get("compose"), copy = get("copy-mail"), hint = get("share-hint");
+  const scoreButton = quiz.querySelector("[data-share]");
+  let scoreText = "";
+  function updateMail() {
+    const parts = [];
+    if (includeDraft.checked) parts.push(reportText(true));
+    if (includeScore.checked) parts.push(scoreText);
+    preview.value = parts.join("\n\n");
+    preview.scrollTop = 0;
+    compose.removeAttribute("href");
+    compose.hidden = copy.hidden = preview.hidden = !parts.length;
+    if (!parts.length) {
+      hint.textContent = includeDraft.disabled && includeScore.disabled ?
+        "Zatím není co poslat. Nejprve něco zapište nebo vyhodnoťte odpovědi." :
+        "Vyberte alespoň jednu část zprávy.";
+      return;
+    }
+    const address = get("recipient").textContent;
+    const url = "mailto:" + address + "?subject=" + encodeURIComponent("MV Prospector – zpráva RS-9");
+    const full = url + "&body=" + encodeURIComponent(preview.value.replace(/\n/g,"\r\n"));
+    // Keep an oversized message out of mail client URL limits. Never truncate a report.
+    const long = full.length > 1800;
+    compose.href = long ? url : full;
+    compose.textContent = long ? "Otevřít prázdný e-mail" : "Otevřít poštu";
+    hint.textContent = long ? "Dlouhá zpráva. Zkopírujte celý text a vložte ho do otevřeného e-mailu." :
+      "Pokud se pošta neotevře, zkopírujte text a pošlete ho na adresu výše.";
+  }
+  document.addEventListener("click", e => {
+    const button = e.target.closest("[data-share]");
+    if (!button) return;
+    const mode = button.dataset.share;
+    includeDraft.disabled = !Object.values(readDraft()).some(s => s.trim());
+    includeScore.disabled = !scoreText;
+    includeDraft.checked = !includeDraft.disabled && (mode !== "score" || includeScore.disabled);
+    includeScore.checked = !includeScore.disabled && (mode !== "draft" || includeDraft.disabled);
+    updateMail();
+    share.showModal();
+    share.scrollTop = 0;
+  });
+  share.addEventListener("change", updateMail);
+  function clearMail() {
+    if (share.open) return;
+    preview.value = "";
+    compose.removeAttribute("href");
+    hint.textContent = "";
+  }
+  get("close-mail").addEventListener("click", () => { share.close(); clearMail(); });
+  share.addEventListener("close", clearMail);
+  copy.addEventListener("click", async () => {
+    const text = preview.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (share.open && preview.value === text)
+        hint.textContent = "Text je zkopírovaný. Vložte ho do e-mailu, pokud v něm už není.";
+    } catch {
+      if (!share.open || preview.value !== text) return;
+      preview.focus();
+      preview.select();
+      hint.textContent = "Automatické kopírování se nezdařilo. Zkopírujte označený text ručně.";
+    }
+  });
   function node(tag, text, cls) {
     const element = document.createElement(tag);
     if (text) element.textContent = text;
@@ -181,6 +257,8 @@
   }, {once:true});
 
   function clearFeedback() {
+    scoreText = "";
+    scoreButton.hidden = true;
     quiz.querySelectorAll(".feedback").forEach(el => {el.hidden = true});
     result.hidden = true;
     quiz.querySelector(".open-story").hidden = true;
@@ -203,6 +281,8 @@
       feedback[i].textContent = ok ? "Souhlasí. " + q.note : "Zkuste znovu porovnat " + q.refs + ".";
       feedback[i].hidden = false;
     });
+    scoreText = "MV Prospector · Výsledek kontroly · " + score + " ze 4";
+    scoreButton.hidden = false;
     result.replaceChildren(
       node("h3", score + " ze 4" + (score === 4 ? " · Případ uzavřen" : " · Zkontrolujte důkazy")),
       node("p", score === 4 ? "Všechny čtyři závěry odpovídají spisu. O dalším postupu rozhodujete vy." :

@@ -358,3 +358,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:550}
 .case-return{color:#efc985;text-underline-offset:3px;font:inherit;padding-block:8px;white-space:nowrap}
 .case-return:hover,.case-return:focus-visible{text-decoration:underline}
 @media(max-width:560px){#reader-name{display:none}.head .actions{gap:3px}.head .identity{flex-shrink:0}}
+
+.side>audio{display:block;margin:10px auto 16px;width:calc(100% - 36px);max-width:550px}
+.image-info{justify-content:flex-end}
+@media print{.side>audio{display:none}}

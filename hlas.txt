@@ -1,9 +1,6 @@
-MV Prospector / Tísňové volání
-Česká dramatizace pro AI Mystery Studio · 14 sekund
+MV Prospector / Zachycený signál
+Česká dramatizace pro AI Mystery Studio · 60 sekund
 
-Fiktivní hlas spojařky vznikl pomocí služby Sound od OpenAI.
-Český scénář, střih, přízvuk, dynamika a simulace rádiového spojení byly
-upraveny pro tento příběh. Nahrávka slouží jako zvuková upoutávka.
+Fiktivní hlasy spojařky a muže na můstku vznikly pomocí služby Sound od OpenAI. Střih doplňuje šum, výpadky spojení a ruchy lodi.
 
-Při vyšetřování vycházejte ze záznamu AUDIO_003 v hlavním spisu.
-Obsahuje přepis všech dochovaných úseků, včetně dalších hlasů.
+Pro vyšetřování je rozhodující přepis 47 sekund záznamu AUDIO_003 v hlavním spisu.

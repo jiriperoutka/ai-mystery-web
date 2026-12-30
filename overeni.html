@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="oko.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=5bfc0721a0">
-<script src="studio.js?v=d8b26a603b" defer></script>
-<script src="odpoved.js?v=6d4f622509" defer></script>
+<link rel="stylesheet" href="studio.css?v=c96162df2d">
+<script src="studio.js?v=c225268970" defer></script>
+<script src="odpoved.js?v=7d93fdd5f6" defer></script>
 </head>
 <body class="report">
 <a class="skip" href="#obsah">Přejít na obsah</a>
@@ -38,7 +38,7 @@
   <button data-mode="kontrola" aria-pressed="false" aria-controls="kontrola"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Ověřit závěry</button>
  </div>
  <section id="zapis">
- <div class="save-info"><span id="save-status" role="status">Zápis zůstane jen v tomto prohlížeči.</span>
+ <div class="save-info"><span id="save-status" role="status">Zápis se ukládá v tomto prohlížeči.</span>
   <button class="under" id="clear" type="button">Smazat zápis</button></div>
  <dialog id="clear-dialog" aria-labelledby="confirm-title">
   <h2 id="confirm-title">Smazat zápis?</h2><p>Celá zpráva v tomto prohlížeči se smaže. Stažené kopie zůstanou zachované.</p>
@@ -71,9 +71,28 @@
  </section>
  </div>
  <div class="actions"><button type="button" class="btn primary" id="export"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Stáhnout zápis (.txt)</button>
- <button type="button" class="btn outline" id="forward">Ověřit závěry</button></div>
- <p class="note">Text se nikam neodesílá. K ověření slouží čtyři samostatné otázky s výběrem odpovědi.</p>
+ <button type="button" class="btn outline" id="forward">Ověřit závěry</button>
+ <button type="button" class="under" data-share="draft" aria-haspopup="dialog">Poslat studiu…</button></div>
+ <p class="note">Ověření probíhá u vás. Pokud chcete studiu pomoct s laděním hry, můžete mu po kontrole poslat i výsledek. Odeslání potvrdíte ve své poště.</p>
  </section>
+ <dialog id="share-dialog" aria-labelledby="share-title">
+  <button class="circle close" aria-label="Zavřít náhled zprávy" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="eyebrow">RS-9 / Náhled</div>
+  <h2 id="share-title" tabindex="-1" autofocus>Poslat studiu</h2>
+  <p>Komu · <strong id="recipient">peroutkag@gmail.com</strong></p>
+  <p class="note">Vyberte, co chcete sdílet. Zprávu odešlete až ve své poště. Studio uvidí vaši e-mailovou adresu.</p>
+  <div class="share-options">
+   <label><input id="include-draft" type="checkbox">Vlastní zápis</label>
+   <label><input id="include-score" type="checkbox">Výsledek kontroly</label>
+  </div>
+  <textarea id="mail-preview" aria-label="Text e-mailu" rows="6" readonly spellcheck="false"></textarea>
+  <p class="note" role="status" id="share-hint"></p>
+  <div class="actions">
+   <a class="btn primary" id="compose">Otevřít poštu</a>
+   <button id="copy-mail" type="button" class="under">Kopírovat text</button>
+   <button id="close-mail" type="button" class="under">Zpět</button>
+  </div>
+ </dialog>
  <section id="kontrola" hidden>
   <div id="warning"><div class="eyebrow">Pozor na prozrazení děje</div>
    <h2>Máte dohráno?</h2>
@@ -89,6 +108,7 @@
    <button class="under" type="reset">Začít znovu</button></div>
    <div id="result" tabindex="-1" role="status" hidden></div>
    <button type="button" hidden class="btn primary open-story"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>Otevřít rekonstrukci a epilog</button>
+   <button type="button" hidden class="under" data-share="score" aria-haspopup="dialog">Poslat výsledek studiu…</button>
   </form>
   <section id="story" hidden></section>
   <template id="ending">
@@ -140,12 +160,21 @@
    <article id="end" hidden>
     <div class="eyebrow">Epilog · Jedno z možných pokračování</div>
     <h2 tabindex="-1"></h2><div class="ending-text"></div>
+    <div class="film-reward"><div class="eyebrow">Bonus po dohrání</div>
+     <h3>Tři údery</h3><p>O tři hodiny později. Jedno z možných pokračování příběhu mimo vyšetřovací spis.</p>
+     <button class="btn primary" type="button" data-film aria-haspopup="dialog"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>Přehrát film · 1:22</button></div>
     <div class="actions"><button class="btn outline" id="reconsider">Změnit rozhodnutí</button>
-    <button class="under" id="review-report">Přejít k zápisu</button></div>
+    <button class="under" id="review-report">Přejít k zápisu</button>
+    <button type="button" class="under" data-share="end" aria-haspopup="dialog">Poslat studiu…</button></div>
    </article>
   </template>
  </section>
-</div></main>
+</div><dialog class="cinema" id="cinema" aria-label="Tři údery">
+      <button class="circle close" aria-label="Zavřít film" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="eyebrow">Tři údery · 1:22</div>
+      <template><video controls playsinline preload="none" src="epilog.mp4?v=ee91534365" aria-label="Tři údery">
+      <track kind="captions" label="Česky" srclang="cs" src="epilog.vtt?v=69ac5b0ffa"></video></template>
+      <p class="film-status">Bonus po dohrání · Jedna z možných budoucností posádky · <a href="epilog.mp4?v=ee91534365" class="under">Otevřít MP4</a></p>
+    </dialog></main>
 <footer><div class="wrap foot"><a class="brand" href="index.html" aria-label="AI Mystery Studio, domů"><img src="oko.svg" width="58" height="46" alt=""><span>AI Mystery<small>Studio</small></span></a>
 <div><a href="index.html#pripady">Případy</a><a href="index.html#jak">Jak se hraje</a><a href="index.html#studio">O studiu</a><a href="index.html#soukromi">Soukromí</a></div>
 <small>© 2026 AI Mystery Studio</small></div></footer>

@@ -80,7 +80,7 @@ function thumbnail(r){
 function card(r){
  const item=el('article','card'),a=el('a','open'),desc=el('div','desc'),meta=el('p','meta');
  a.href='#'+r.id;attr(a,'aria-label',r.id+' · '+r.label+' · '+r.origin+' · '+r.date);
- meta.append(r.origin,el('b','','/'),r.date);desc.append(el('h2','',r.label),meta);
+ meta.append(r.origin,el('b','','/'),r.date);if(!r.image||r.map)desc.append(el('h2','',r.label));desc.append(meta);
  a.append(thumbnail(r),el('span','small-code',r.id),desc);item.append(a,bookmark(r));return item
 }
 function clearFilters(){
@@ -153,7 +153,7 @@ function paper(r){
 }
 function imageBody(r){
  const content=el('div','display'),fig=el('figure','viewport'),img=el('img'),tools=el('div','zoom');
- const caption=el('figcaption','',r.caption||'SCH-3.1 / MV PROSPECTOR'),rail=el('div','rail');
+ const rail=el('div','rail');
  img.src=r.image;img.alt=r.label+' · '+r.origin;img.draggable=false;
  let scale=1,drag=null;
  let clearDeck=null;
@@ -178,7 +178,7 @@ function imageBody(r){
  };
  fig.onpointermove=e=>{if(drag){fig.scrollLeft=drag[2]+drag[0]-e.clientX;fig.scrollTop=drag[3]+drag[1]-e.clientY}};
  fig.onlostpointercapture=()=>{drag=null};
- const foot=el('div','image-info');foot.append(caption,tools);
+ const foot=el('div','image-info');foot.append(tools);
  content.append(fig,foot);apply(1);
  if(r.map){
   content.classList.add('blueprint');
@@ -239,8 +239,16 @@ function imageBody(r){
 function record(r){
  const side=el('article','side'),head=el('div','record-head'),txt=el('div');
  side.dataset.record=r.id;side.tabIndex=0;
- txt.append(el('div','record-id',r.id+'  /  '+r.origin),el('h2','',r.title));head.append(txt,bookmark(r));
- side.append(head,r.image?imageBody(r):paper(r));return side
+ txt.append(el('div','record-id',r.id+'  /  '+r.origin),el('h2','',r.image&&!r.map?r.date:r.title));head.append(txt,bookmark(r));
+ side.append(head);
+ if(r.audio){
+  const audio=el('audio');audio.src=r.audio;audio.controls=true;audio.preload='none';
+  audio.setAttribute('aria-label','První spojení s Kamilou');
+  audio.onplay=()=>document.querySelectorAll('audio').forEach(x=>{if(x!==audio)x.pause()});
+  reader.addEventListener('close',()=>audio.pause(),{once:true});
+  side.append(audio)
+ }
+ side.append(r.image?imageBody(r):paper(r));return side
 }
 let reading=[];
 function toggleTab(k){
@@ -270,6 +278,7 @@ function present(keys){
  $('compare').lastElementChild.textContent=action;$('compare').title=action;attr($('compare'),'aria-label',action);
  $('tabs').hidden=!pair;
  $('tabs').replaceChildren(...keys.map((key,i)=>{const t=button(key,null,()=>toggleTab(i));t.textContent=key;return t}));
+ $('sides').querySelectorAll('audio').forEach(player=>player.pause());
  const old=$('sides').firstElementChild,keep=old?.dataset.record===keys[0]&&reader.open;
  const previous=keep?old.scrollTop:0;
  $('sides').replaceChildren(...keys.map((key,i)=>i===0&&keep?old:record(byId.get(key))));

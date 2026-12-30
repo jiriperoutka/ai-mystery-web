@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MV Prospector · AI Mystery Studio</title>
-<meta name="description" content="Převezměte velení výsadku RS-9. Česká sci-fi detektivka pro jednoho nebo dva hráče.">
+<meta name="description" content="Převezměte velení výsadku RS-9. Česká sci-fi detektivka pro 1–5 hráčů.">
 <meta name="theme-color" content="#080c11">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="oko.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="InstrumentSerif-Regular.ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=5bfc0721a0">
-<script src="studio.js?v=d8b26a603b" defer></script>
+<link rel="stylesheet" href="studio.css?v=c96162df2d">
+<script src="studio.js?v=c225268970" defer></script>
 
 <style>
 .bridge{height:100%;width:100%}
@@ -125,34 +125,41 @@
    <p class="lead">„Vítejte… na palubě MV Prospector.“</p>
    <p>Hlas patří Kamile. Velíte záchrannému týmu. Zjistěte, co se stalo s posádkou, a rozhodněte, jestli Kamile svěříte loď.</p>
    <ul class="facts">
- <li><svg class="icon i-people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>1–2 hráči</li><li><svg class="icon i-time" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90–120 min</li><li><svg class="icon i-level" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4h2v4zm7 0V10h2v10zm7 0V4h2v16Z"/></svg>Středně těžká</li><li>15+</li>
+ <li><svg class="icon i-people" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>1–5 hráčů</li><li><svg class="icon i-time" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90–120 min</li><li><svg class="icon i-level" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-4h2v4zm7 0V10h2v10zm7 0V4h2v16Z"/></svg>Středně těžká</li><li>15+</li>
 </ul>
-   <div class="print-tip">Tisk na A4 · jednostranně · automatická orientace</div>
-   <div class="actions"><a class="btn primary" href="MV_Prospector_CS.zip?v=6af1d94b18" download><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Stáhnout hru</a>
-   <a class="btn outline" href="#zacatek"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>Jak začít</a></div>
-   <div class="spec">ZIP · 7,5 MB · česky · Semi-High · 29. 12. 2026</div>
+   <div class="actions"><button type="button" class="btn outline" data-film aria-haspopup="dialog"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>Úvodní film<span class="runtime">1:00</span></button><a class="btn outline" href="#zacatek"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg>Jak začít</a></div>
+   <div class="formats" aria-label="Stáhnout hru">
+    <a download href="MV_Prospector_komplet_A4.pdf?v=a98a1e665b"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>PDF pro tisk<small>74 stran · 21,4 MB</small></span></a>
+    <a download href="MV_Prospector_CS.zip?v=d27b8ef966"><svg class="icon i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>ZIP pro počítač<small>Offline · 13,6 MB</small></span></a>
+    </div>
   </div>
   
 <div class="radio">
- <audio id="clip" src="majak.mp3?v=aef1b26934" preload="none"></audio>
+ <audio id="clip" src="majak.mp3?v=ccbd90d147" preload="none"></audio>
  <div class="captions" aria-hidden="true" hidden><small>Dramatizace</small><span></span></div>
- <button class="listen" aria-label="Přehrát ukázku tísňového volání"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button>
+ <button class="listen" aria-label="Přehrát tísňové volání"><svg class="icon i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg><svg class="icon i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button>
  <div class="track">
-  <div class="track-label"><span><i></i>Tísňové volání</span><time>0:14</time></div>
-  <div class="wave"><input type="range" aria-label="Pozice v nahrávce" min="0" max="14" step="0.01" value="0"></div>
+  <div class="track-label"><span><i></i>Tísňové volání</span><time>1:00</time></div>
+  <div class="wave"><input type="range" aria-label="Pozice v nahrávce" min="0" max="60" step="0.01" value="0"></div>
  </div>
  <button class="transcript" title="Přepis dramatizace" aria-label="Přepis dramatizace"><svg class="icon i-doc" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg></button>
  <dialog id="transcript" aria-labelledby="trans-title">
-  <button class="circle close" aria-label="Zavřít přepis" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="eyebrow">Dramatizace · 14 s</div><h2 id="trans-title">Tísňové volání</h2>
-  <blockquote>„Mayday! Mayday! Tady Prospector. Voláme o pomoc! <i>[Výpadek]</i> Ta izolace… Tohle je proti předpisům! Na třetí palubě už nemají vodu! <i>[Šum]</i> Slyší nás někdo?“</blockquote>
+  <button class="circle close" aria-label="Zavřít přepis" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="eyebrow">Dramatizace · 60 s</div><h2 id="trans-title">Tísňové volání</h2>
+  <blockquote class="radio-script">Mayday! Mayday! Tady Prospector. Voláme o pomoc! Ta izolace… Tohle je proti předpisům! Na třetí palubě už nemají vodu! Slyší nás někdo? [kovové rány v trupu lodi] Kamilo, otevři BH-3-07. Slyšíš mě? Nejsme nakažení tak, jak říkáš. Otevři— Nechoďte do uzavřených sekcí. Opakuji všem, kdo tohle ještě… Signál padá. Jestli nás někdo slyší, loď není— [praskání a šum] [šeptem] Maják nechte běžet. Ať ví, že jsme…</blockquote>
   <p>Pro vyšetřování použijte původní přepis 47 sekund záznamu ve spisu AUDIO_003.</p>
-  <p class="note">Fiktivní hlas · Sound · <a class="under" href="hlas.txt?v=e0729c01de">Zdroj a úpravy</a></p>
+  <p class="note">Fiktivní hlasy · Sound · <a class="under" href="hlas.txt?v=2be4cb200e">Zdroj a úpravy</a></p>
  </dialog>
 </div>
  </div>
 </section>
+<dialog class="cinema" id="cinema" aria-label="Zachycený signál">
+      <button class="circle close" aria-label="Zavřít film" data-close><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button><div class="eyebrow">Zachycený signál · 1:00</div>
+      <template><video controls playsinline preload="none" src="signal.mp4?v=1eccd87574" aria-label="Zachycený signál">
+      <track kind="captions" label="Česky" srclang="cs" src="signal.vtt?v=69b88f0558"></video></template>
+      <p class="film-status">Filmový úvod · Dramatizace tísňového volání · <a href="signal.mp4?v=1eccd87574" class="under">Otevřít MP4</a></p>
+    </dialog>
 <div class="wrap">
- <p class="archive-advice"><strong>Hrajete poprvé?</strong> Začněte hlavním spisem v souboru START.html. Doplňky můžete projít i po uzavření případu.</p>
+ <p class="archive-advice"><strong>Hrajete poprvé?</strong> Vyberte si jeden formát. Na papíře začněte stranou 1, na počítači otevřete START.html. Archiv je volitelný.</p>
  <div class="deck" aria-label="Materiály na webu">
   <a href="archiv.html"><svg class="icon i-archive" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8v12h16V8M2 4h20v4H2zm8 8h4"/></svg><span>Palubní archiv<small>23 doplňkových stop</small></span></a>
   <a href="prirucka.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1ZM12 6v14"/></svg><span>Provozní příručka<small>COD-3.4 · Úplné znění</small></span></a>
@@ -160,7 +167,7 @@
  </div>
  <section class="sample" id="ukazka">
   <div class="heading"><h2>První stopa</h2><span></span><div class="eyebrow">Na zkoušku · 1 min</div></div>
-  <p class="sample-note">Chcete pátrat bez vodítka? Přeskočte ukázku a otevřete START.html v rozbalené hře.</p>
+  <p class="sample-note">Chcete pátrat bez vodítka? Přeskočte ukázku a začněte hlavním spisem.</p>
   <details class="trial">
    <summary>Odkrýt dvě stopy a vyzkoušet si dedukci</summary>
    <div class="pair">
@@ -178,23 +185,22 @@
 <section id="zacatek" class="block split">
  <div><h2>Jak začít</h2><p class="note">Doporučeno od 15 let. Obsahuje úmrtí, nemoc, izolaci, stopy násilí a fotografii místa nálezu těla.</p></div>
  <div>
-  <p class="lead">Rozbalte celý ZIP do jedné složky. Pak můžete hrát i bez připojení k internetu.</p>
+  <p class="lead">Nejlépe se hraje ve dvou až čtyřech. Vyberte si papír nebo počítač. Obě verze fungují bez internetu.</p>
   <details open><summary>Hra na počítači</summary>
-   <p>Otevřete <strong>START.html</strong> v prohlížeči s povoleným JavaScriptem. Oba můžete mít vlastní kopii. Začněte spolu, rozdělte si složky A a B a po poradě společně dočtěte závěr.</p>
+   <p>Rozbalte celý ZIP do jedné složky a otevřete <strong>START.html</strong> v prohlížeči. U všech tří nahrávek máte zvuk i přepis. Začněte spolu, rozdělte si složky A a B a po poradě společně dočtěte závěr.</p>
    <p>Vrací se vám stejné jméno, kód nebo čas? Připněte si jeden záznam a otevřete druhý. Na mobilu mezi nimi přepínejte záložkami. Na papíře položte stránky vedle sebe.</p>
    <p>Příručku DOC_007 mějte po ruce. Když narazíte na nejasný údaj, vyhledejte příslušný kód nebo článek. Všech 23 položek archivu je volitelných.</p>
    <p>Hlavní spis má 26 položek. Asi po 75 minutách zkuste odpovědět na otázky. Vraťte se jen ke stopám, které ještě potřebujete.</p>
   </details>
   <details><summary>Hra na papíře</summary>
-   <p>Před tiskem si uložte Soukromy_oddil.pdf do zařízení, které budete mít u hry. Osobní otázku najdete v ENCRYPTED_001. Do PDF zadejte křestní jméno v prvním pádě s velkým počátečním písmenem. Pokud se oddíl neotevře, pokračujte k OBJECT_001. Vrátit se můžete později.</p>
-   <p>Otevřete <strong>Prospector_SemiHigh_CS.pdf</strong>. Tiskněte jednostranně na A4 s automatickou orientací. Strany 1–5 čtěte společně. Hráč A dostane strany 6–13, hráč B strany 14–21. Po poradě čtěte společně strany 22–27. Příručka na straně 28 je pro oba.</p>
-   <p>Pracovní list <strong>Zprava_RS-9.pdf</strong> je volitelný.</p>
+   <p>Kompletní PDF má 74 stran. Tiskněte jednostranně na A4 s automatickou orientací. Na jeden večer stačí strany <strong>1–30 a 68–74</strong>. Plán lodi je na straně 53.</p>
+   <p>List 30 přeložte podle značky a sepněte. Strany 68–74 nechte v obálce až do sepsání zprávy. Obsahují řešení.</p>
   </details>
-  <details><summary>Jak vést poradu ve dvou?</summary>
+  <details><summary>Jak vést poradu?</summary>
    <p><strong>15 minut.</strong> Každý ukažte dvě stopy. Najděte společné jméno nebo kód. Poslední tři minuty věnujte čtyřem otázkám. Kde vám chybí opora, ukažte si přímo záznam, který ji může dodat. Co zatím nevíte, nechte na společné dočtení.</p>
   </details>
   <details><summary>Jak otevřít soukromý oddíl K.STORE?</summary>
-   <p>Otázku hledejte v ENCRYPTED_001. Odpověď zadejte <a class="under" href="kstore.html">do K.STORE na webu</a>, v souboru <strong>START.html</strong> nebo při otevírání <strong>Soukromy_oddil.pdf</strong>. Použijte křestní jméno v prvním pádě. V PDF začněte velkým písmenem. Pokud se oddíl neotevře, pokračujte k OBJECT_001. Vrátit se můžete později.</p>
+   <p>Otázku hledejte v ENCRYPTED_001. Odpověď zadejte <a class="under" href="kstore.html">do K.STORE na webu</a>, v souboru <strong>START.html</strong> nebo při otevírání <strong>Soukromy_oddil.pdf</strong>. V kompletním PDF postupujte podle strany 25. Pokud se oddíl neotevře, pokračujte k OBJECT_001. Vrátit se můžete později.</p>
   </details>
  </div>
 </section>

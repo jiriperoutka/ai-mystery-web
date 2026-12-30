@@ -31,7 +31,7 @@
 #sections p:target,#sections article:target h2{background:#e8bc8114;box-shadow:-4px 0 var(--gold);padding:12px 16px}
 #sections dt{font:14px/1.5 var(--mono);color:var(--gold2);flex:0 0 32%;overflow-wrap:anywhere}
 #sections dd{margin:0;color:var(--copy)}
-.diary{background:linear-gradient(#05090d88,var(--bg) 850px),linear-gradient(90deg,#06090df2 5%,#06090d71),url(PHOTO_002.webp) center top/cover fixed,var(--bg)}
+.diary{background:linear-gradient(#05090d88,var(--bg) 850px),linear-gradient(90deg,#06090df2 5%,#06090d71),url(PHOTO_002.webp?v=4c8d4dd55a) center top/cover fixed,var(--bg)}
 .diary .onboard{max-width:925px;min-height:84svh}
 .vault{padding:clamp(24px,4vw,70px);border:1px solid var(--line);background:#0b1119ef;border-radius:7px;box-shadow:0 16px 75px #0005}
 .vault .shelf{margin-top:0;padding-bottom:23px;border-bottom:1px solid var(--line)}
